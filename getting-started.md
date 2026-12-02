@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-09-30"
+lastupdated: "2026-12-01"
 
 keywords: postgresql gui, postgresql, postgres, postgresql cloud database, postgres getting started, Gen 2
 
@@ -339,8 +339,8 @@ If you are using short-lived OAuth tokens, the token might expire during the pro
     instance_status = "active"
     members = "3"
     memory_gb = "40"
-    pg_manager_password = "lXcjb8q-2)ItFOq7l5)KtLgj%PmhFN,)"
-    pg_manager_psql = "postgres://ibmcloud_692fd265b48b4904a5dfdbe1dd218cb3:lXcjb8q-2%29ItFOq7l5%29KtLgj%25PmhFN,%29@0b917284-1ab8-4b44-8aa5-dceab4812863.private.uhp.ca-mon.postgresql.dataservices.appdomain.cloud:5432/postgres?sslmode=verify-full"
+    pg_manager_password = "PASSWORD"
+    pg_manager_psql = "postgres://ibmcloud_692fd265b48b4904a5dfdbe1dd218cb3:PASSWORD@0b917284-1ab8-4b44-8aa5-dceab4812863.private.uhp.ca-mon.postgresql.dataservices.appdomain.cloud:5432/postgres?sslmode=verify-full"
     pg_manager_role = "Manager"
     pg_manager_username = "ibmcloud_692fd265b48b4904a5dfdbe1dd218cb3"
     port = "5432"

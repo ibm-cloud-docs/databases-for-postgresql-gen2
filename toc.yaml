@@ -16,6 +16,9 @@ toc:
       - topic: getting-started.md
         navtitle: Getting started
       - include: ../cloud-databases-gen2/overview.md
+      - limitations.md
+      - include: ../cloud-databases-gen2/isolated-compute.md
+      - include: ../cloud-databases-gen2/overview.md
       - include: ../cloud-databases-gen2/isolated-compute.md
       - learn-performance.md
       - learn-pricing.md
@@ -26,6 +29,8 @@ toc:
   - navgroup:
       id: howto
       topics:
+      - topic: migrate-to-gen2.md
+        navtitle: Migrating to Gen 2
       - howto-provisioning.md
       - include: ../cloud-databases-gen2/single-node.md
       - topicgroup:
@@ -34,8 +39,6 @@ toc:
           - include: ../cloud-databases-gen2/backup-restore.md
           - include: ../cloud-databases-gen2/coupled-backups.md
           - include: ../cloud-databases-gen2/independent-backups.md
-      - topic: migrate-to-gen2.md
-        navtitle: Migrating to Gen 2
       - topicgroup:
           label: Connecting to Databases for PostgreSQL
           topics:
