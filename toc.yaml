@@ -18,8 +18,6 @@ toc:
       - include: ../cloud-databases-gen2/overview.md
       - limitations.md
       - include: ../cloud-databases-gen2/isolated-compute.md
-      - include: ../cloud-databases-gen2/overview.md
-      - include: ../cloud-databases-gen2/isolated-compute.md
       - learn-performance.md
       - learn-pricing.md
       - release-notes.md
@@ -31,6 +29,7 @@ toc:
       topics:
       - topic: migrate-to-gen2.md
         navtitle: Migrating to Gen 2
+      - include: ../cloud-databases-gen2/closures.md
       - howto-provisioning.md
       - include: ../cloud-databases-gen2/single-node.md
       - topicgroup:
@@ -61,8 +60,6 @@ toc:
           - topic: howto-extensions.md
             navtitle: Managing extensions
           - howto-upgrading.md
-          - include: ../cloud-databases-gen2/closures.md
-          - include: ../cloud-databases-gen2/ha-dr.md
       - topicgroup:
           label: Observability
           topics:
@@ -79,12 +76,23 @@ toc:
   - navgroup:
       id: reference
       topics:
-      - include: ../cloud-databases-gen2/cli.md
-      - include: ../cloud-databases-gen2/api.md
+      - topicgroup:
+          label: Command reference
+          topics:
+          - include: ../cloud-databases-gen2/cli.md
+      - topicgroup:
+          label: API reference
+          topics:
+          - include: ../cloud-databases-gen2/api.md
       - include: ../cloud-databases-gen2/db-version-policy.md
       - include: ../cloud-databases-gen2/reference-responsibilities.md
-      - topic: ha-dr.md
-        navtitle: Understanding high availability and disaster recovery
+      - topicgroup:
+          label: High availability and disaster recovery
+          topics:
+          - include: ../cloud-databases-gen2/ha-dr.md
+            navtitle: Understanding high availability
+          - topic: ha-dr.md
+            navtitle: High availability and disaster recovery for PostgreSQL
       - topic: data-portability.md
         navtitle: Data portability
       - link:
@@ -99,11 +107,12 @@ toc:
       - topicgroup:
           label: Troubleshooting
           topics:
-          - ts-connect.md
+          - topic: ts-connect.md
+            navtitle: Connection failures
           - topic: ts-max-connections.md
-            navtitle: How do I increase max_connections?
+            navtitle: Increasing max_connections
           - topic: ts-no-space-left.md
-            navtitle: How do I scale disk to get my deployment back online?
+            navtitle: Recovering a deployment with no disk space
           - queries.md
       - topicgroup:
           label: Frequently asked questions
