@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-11-20"
+lastupdated: "2026-12-10"
 
 keywords: databases-for-postgresql release notes gen 2
 
@@ -18,6 +18,16 @@ content-type: release-note
 {: #postgresql-relnotes}
 
 [Gen 2]{: tag-purple}
+
+Use these release notes to learn about the latest updates to {{site.data.keyword.databases-for-postgresql}} that are grouped by date.
+{: shortdesc}
+
+## 10 December 2026
+{: #cloud-databases-for-postgresql-gen2-10dec2026}
+{: release-note}
+
+More regions available for {{site.data.keyword.databases-for-postgresql}} Gen 1 to Gen 2 migration
+:  Migration from Gen 1 (Classic) to Gen 2 (VPC) is now available in the Sydney (`au-syd`), Osaka (`jp-osa`), Tokyo (`jp-tok`), Toronto (`ca-tor`), Madrid (`eu-es`), and London (`eu-gb`) regions, in addition to Washington (`us-east`), Dallas (`us-south`), and São Paulo (`br-sao`), for {{site.data.keyword.databases-for-postgresql}}. For more information, see [Migrating {{site.data.keyword.databases-for-postgresql}} from Gen 1 to Gen 2](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=cli).
 
 ## 5 November 2026
 {: #cloud-databases-for-postgresql-gen2-05nov2026}
