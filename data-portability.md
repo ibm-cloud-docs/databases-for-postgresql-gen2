@@ -66,7 +66,7 @@ pg_dump -h sl-eu-lon-2-portal.4.dblayer.com -p 17980 -d compose -U admin -f dump
 
 Further options:
 
-The `pg_dump` command offers more capabilities. For a complete list of capabilites and a detailed explanation, see the [pg_dump documentation](https://www.postgresql.org/docs/current/backup-dump.html) and [command reference](https://www.postgresql.org/docs/current/app-pgdump.html). You can export specific parts of your database instead of the entire structure using the documented options.
+The `pg_dump` command offers more capabilities. For a complete list of capabilites and a detailed explanation, see the [pg_dump documentation](https://www.postgresql.org/docs/current/backup-dump.html){: external} and [command reference](https://www.postgresql.org/docs/current/app-pgdump.html){: external}. You can export specific parts of your database instead of the entire structure using the documented options.
   
 Dumps can be generated as either script or archive files (use `t` option). Script dumps are plain-text SQL commands intended to be read with `psql`, while archive file dumps require `pg_restore` for reconstruction. Archive formats offer greater flexibility, allowing for selective restoration.
 {: .note}
@@ -84,9 +84,9 @@ Dumps can be generated as either script or archive files (use `t` option). Scrip
 ## Exported data formats
 {: #data-portability-data-formats}
 
-The exported data can be in plain text (`sql`) or archive files (`tar`), and based on the file formats, data can be migrated to any other Postgresql instance using either `psql` or `pg_restore` commands. To restore data from a TAR file, see the [pg_restore documentation](https://www.postgresql.org/docs/current/app-pgrestore.html).
+The exported data can be in plain text (`sql`) or archive files (`tar`), and based on the file formats, data can be migrated to any other Postgresql instance using either `psql` or `pg_restore` commands. To restore data from a TAR file, see the [pg_restore documentation](https://www.postgresql.org/docs/current/app-pgrestore.html){: external}.
   
 ## Data ownership
 {: #data-ownership}
 
-All exported data are classified as Customer content and therefore apply to them the full customer ownership and licensing rights, as stated in [{{site.data.keyword.cloud}} Service Agreement](https://www.ibm.com/support/customer/csol/terms/?id=Z126-6304_WS).
+All exported data are classified as Customer content and therefore apply to them the full customer ownership and licensing rights, as stated in [{{site.data.keyword.cloud}} Service Agreement](https://www.ibm.com/support/customer/csol/terms/?id=Z126-6304_WS){: external}.

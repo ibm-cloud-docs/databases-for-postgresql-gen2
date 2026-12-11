@@ -71,7 +71,7 @@ SELECT * FROM pg_stat_activity WHERE datname='<DBname>';
 ## Terminating connections
 {: #terminate-connections}
 
-Your `Manager` user has the `pg_signal_backend` role. If you find connections that need to reset or be closed, the Manager user can use both [`pg_cancel_backend` and `pg_terminate_backend`](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL-TABLE){: .external}. The `pid` of a process is found from the `pg_stat_activity` table.
+Your `Manager` user has the `pg_signal_backend` role. If you find connections that need to reset or be closed, the Manager user can use both [`pg_cancel_backend` and `pg_terminate_backend`](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL-TABLE){: external}. The `pid` of a process is found from the `pg_stat_activity` table.
 
 - `pg_cancel_backend` cancels a connection's current query without terminating the connection, and without stopping any other queries that it might be running.
 
@@ -99,6 +99,6 @@ Currently, ending (killing) connections is not supported in the UI, CLI, or API 
 
 One way to prevent exceeding the connection limit and ensure that connections from your applications are being handled efficiently is through connection pooling. If you find yourself setting the {{site.data.keyword.databases-for-postgresql_full}} connection limit to more than 500 connections, you should seriously consider using connection pooling or reevaluating how to more efficiently use and maintain connections. Performance benchmarking in the PostgreSQL community suggests 500 connections or fewer to be optimal for database performance.
 
-Many PostgreSQL driver libraries have connection pooling classes and functions. You need to consult your driver's documentation to implement connection pooling that is optimal for your use case. For example, the Python driver Psycopg2 has classes to handle connection pooling in your application. The Java PostgreSQL JDBC driver has methods for [connection pooling at both the application and application server level](https://jdbc.postgresql.org/documentation/datasource/){: .external}.
+Many PostgreSQL driver libraries have connection pooling classes and functions. You need to consult your driver's documentation to implement connection pooling that is optimal for your use case. For example, the Python driver Psycopg2 has classes to handle connection pooling in your application. The Java PostgreSQL JDBC driver has methods for [connection pooling at both the application and application server level](https://jdbc.postgresql.org/documentation/datasource/){: external}.
 
-Alternatively, you can use a third-party tool such as [PgBouncer](https://www.pgbouncer.org/){: .external} to manage your application's connections.
+Alternatively, you can use a third-party tool such as [PgBouncer](https://www.pgbouncer.org/){: external} to manage your application's connections.

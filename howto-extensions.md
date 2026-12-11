@@ -40,7 +40,7 @@ postgres=> \dx
 ## Installing extensions
 {: #installing-extensions}
 
-To install an extension on to a database use [`CREATE EXTENSION`](https://www.postgresql.org/docs/current/sql-createextension.html){: .external}. For example, to install `pg_stat_statements` on the `ibmclouddb` database, use the following command:
+To install an extension on to a database use [`CREATE EXTENSION`](https://www.postgresql.org/docs/current/sql-createextension.html){: external}. For example, to install `pg_stat_statements` on the `ibmclouddb` database, use the following command:
 
 ```sh
 postgres=> CREATE EXTENSION pg_stat_statements;
@@ -77,7 +77,7 @@ If there is a newer version of an extension available than the one you currently
 ### pg_repack
 {: #pg_repack}
 
-- [The `pg_repack` documentation](http://reorg.github.io/pg_repack/){: .external}
+- [The `pg_repack` documentation](http://reorg.github.io/pg_repack/){: external}
 - When you run the `pg_repack` command, pass the -k flag in to bypass the check for superuser. See the following example:
 
    ```sh

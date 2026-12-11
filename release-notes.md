@@ -66,7 +66,7 @@ Context-based restrictions (CBR) support now available
 {: release-note}
 
 Enhanced Bring Your Own Key (BYOK) experience in the provisioning UI
- : The provisioning experience now includes an updated encryption configuration component for customer-managed encryption keys through {{site.data.keyword.keymanagementservicefull}}. This update provides a more consistent key management experience during deployment creation. Learn more about [{{site.data.keyword.keymanagementserviceshort}} integration](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-key-protect&interface=uidocs/cloud-databases-gen2?topic=cloud-databases-gen2-key-protect&interface=ui) or provision a new [{{site.data.keyword.databases-for-postgresql}} Gen 2 deployment](https://cloud.ibm.com/databases/databases-for-postgresql/create) with customer-managed encryption enabled.
+ : The provisioning experience now includes an updated encryption configuration component for customer-managed encryption keys through {{site.data.keyword.keymanagementservicefull}}. This update provides a more consistent key management experience during deployment creation. Learn more about [{{site.data.keyword.keymanagementserviceshort}} integration](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-key-protect&interface=uidocs/cloud-databases-gen2?topic=cloud-databases-gen2-key-protect&interface=ui) or provision a new [{{site.data.keyword.databases-for-postgresql}} Gen 2 deployment](https://cloud.ibm.com/databases/databases-for-postgresql/create){: external} with customer-managed encryption enabled.
 
 ## 30 September 2026
 {: #databases-for-postgresql-gen2-30sep2026}

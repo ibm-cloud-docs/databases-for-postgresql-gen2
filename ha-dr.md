@@ -19,7 +19,7 @@ subcollection: databases-for-postgresql-gen2
 Learn about [high availability](#x2284708){: term} (HA) and [disaster recovery](#x2113280){: term} for {{site.data.keyword.databases-for-postgresql}}, including deployment models and responsibilities.
 {: shortdesc}
 
-{{site.data.keyword.databases-for-postgresql}} is a regional service that fulfills the defined [Service Level Objectives (SLO)](/docs/resiliency?topic=resiliency-slo) with the Standard plan. For more information, see [Service Level Agreement (SLA)](https://www.ibm.com/support/customer/csol/terms/?id=i126-9268&lc=en). For more information about the available {{site.data.keyword.cloud_notm}} regions and data centers for {{site.data.keyword.databases-for-postgresql}}, see [Service and infrastructure availability by location](/docs/overview?topic=overview-services_region).
+{{site.data.keyword.databases-for-postgresql}} is a regional service that fulfills the defined [Service Level Objectives (SLO)](/docs/resiliency?topic=resiliency-slo) with the Standard plan. For more information, see [Service Level Agreement (SLA)](https://www.ibm.com/support/customer/csol/terms/?id=i126-9268&lc=en){: external}. For more information about the available {{site.data.keyword.cloud_notm}} regions and data centers for {{site.data.keyword.databases-for-postgresql}}, see [Service and infrastructure availability by location](/docs/overview?topic=overview-services_region).
 
 ## Deployment models
 {: #deployment-models}
@@ -38,7 +38,7 @@ The selected availability zone for a single-zone deployment cannot be changed af
 | Multi-zone (default) | Multiple | Yes | Yes |
 {: caption="Deployment model comparison" caption-side="top"}
 
-The Tier 3 SLA applies only when a high-availability configuration is selected. Single-zone deployments carry a reduced SLA of 99.9% due to the absence of cross-zone redundancy. See [Service Level Agreement (SLA)](https://www.ibm.com/support/customer/csol/terms/?id=i126-9268&lc=en).
+The Tier 3 SLA applies only when a high-availability configuration is selected. Single-zone deployments carry a reduced SLA of 99.9% due to the absence of cross-zone redundancy. See [Service Level Agreement (SLA)](https://www.ibm.com/support/customer/csol/terms/?id=i126-9268&lc=en){: external}.
 {: .note}
 
 ## Available architecture
@@ -71,7 +71,7 @@ For production workloads requiring high availability, IBM recommends multi-zone 
 
 You can extend high availability further by adding [PostgreSQL members](/docs/databases-for-postgresql?topic=databases-for-postgresql-horizontal-scaling) to the cluster for greater in-region redundancy.
 
-Review the PostgreSQL documentation on [replication techniques](https://www.postgresql.org/docs/current/wal-async-commit.html){: .external} to understand the constraints and tradeoffs that are associated with the asynchronous replication strategy that is deployed by default.
+Review the PostgreSQL documentation on [replication techniques](https://www.postgresql.org/docs/current/wal-async-commit.html){: external} to understand the constraints and tradeoffs that are associated with the asynchronous replication strategy that is deployed by default.
 
 In scenarios where a database becomes critically unhealthy, such as a server crash on the leader, {{site.data.keyword.databases-for-postgresql}} attempts a failover. This automatic failover is capped at 16 MB of data lag from leader to replica and is not performed if the lag threshold is exceeded. If the potential for 16 MB of data loss is intolerable for the application, see [synchronous replication](#ha-synchronous-replication).
 
@@ -144,7 +144,7 @@ Because {{site.data.keyword.databases-for-postgresql}} is a managed service, reg
 
 Design your applications to handle temporary interruptions to the database, implement error handling for failed database commands, and implement retry logic to recover from a temporary interruption.
 
-Several minutes of database unavailability or connection interruption are not expected. If you have periods longer than a minute with no connectivity, open a [support case](https://cloud.ibm.com/unifiedsupport/cases/add) with details so that IBM can investigate.
+Several minutes of database unavailability or connection interruption are not expected. If you have periods longer than a minute with no connectivity, open a [support case](https://cloud.ibm.com/unifiedsupport/cases/add){: external} with details so that IBM can investigate.
 
 ## Connection limits
 {: #connection-limits-ha}

@@ -27,7 +27,7 @@ This topic describes major version upgrades for Gen 2 deployments. A version upg
 
 When a major version of a database nears its End Of Life (EOL), upgrade to a current major version.
 
-Find the available versions of {{site.data.keyword.databases-for-postgresql}} in the [{{site.data.keyword.cloud_notm}} catalog](https://cloud.ibm.com/catalog) page, from the {{site.data.keyword.databases-for}} CLI plug-in command [`ibmcloud cdb deployables-show`](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference){: external}, or from the {{site.data.keyword.databases-for}} API [`/deployables`](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external} endpoint.
+Find the available versions of {{site.data.keyword.databases-for-postgresql}} in the [{{site.data.keyword.cloud_notm}} catalog](https://cloud.ibm.com/catalog){: external} page, from the {{site.data.keyword.databases-for}} CLI plug-in command [`ibmcloud cdb deployables-show`](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference){: external}, or from the {{site.data.keyword.databases-for}} API [`/deployables`](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external} endpoint.
 
 When you upgrade to a new instance, you also need to change the connection information in your application.
 {: note}
@@ -200,7 +200,7 @@ Backups and PITR points created before the upgrade remain associated with the ea
 {: important}
 
 ### Logical replication slots
-{: #logical-replication}
+{: #logical-replication-in-place}
 
 Drop all logical replication slots before the upgrade, and re-create them afterward. Logical replication slots are tied to the source server state and must be re-created on the upgraded instance.
 
@@ -279,7 +279,7 @@ curl -X PATCH https://api.{region}.databases.cloud.ibm.com/v5/ibm/deployments/{i
 ```
 {: pre}
 
-For more information, see the [Cloud Databases API](https://cloud.ibm.com/apidocs/cloud-databases-api/cloud-databases-api-v5#setdatabaseinplaceversionupgrade).
+For more information, see the [Cloud Databases API](https://cloud.ibm.com/apidocs/cloud-databases-api/cloud-databases-api-v5#setdatabaseinplaceversionupgrade){: external}.
 
 ### Upgrading through the CLI
 {: #upgrading-in-place-cli}

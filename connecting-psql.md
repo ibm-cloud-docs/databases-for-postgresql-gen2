@@ -22,7 +22,7 @@ Connect to {{site.data.keyword.databases-for-postgresql_full}} with psql. Instal
 Use `psql` for direct interaction and monitoring of the data structures that are created within the database. `psql` is also useful for testing and monitoring queries and performance, installing and modifying scripts, and other management activities.
 {: shortdesc}
 
-Ensure that the user connecting to the deployment has the role [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: .external}, which allows access to PostgreSQL monitoring views and functions.
+Ensure that the user connecting to the deployment has the role [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: external}, which allows access to PostgreSQL monitoring views and functions.
 
 {{site.data.keyword.databases-for-postgresql}} deployments no longer include a default admin user. Instead, customers create a user with the 'Manager' or 'Writer' role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. The process provides credentials for connecting to the deployment.
 {: .tip}
@@ -30,9 +30,9 @@ Ensure that the user connecting to the deployment has the role [`pg_monitor`](ht
 ## Installing `psql`
 {: #installing-psql}
 
-To use `psql`, the PostgreSQL client tools need to be installed on the local system. They can be installed with the full PostgreSQL package that is provided from [postgresql.org](https://www.postgresql.org/download/){: .external}, as a [package from your operating system's package manager](https://www.ibm.com/products/tutorials/postgresql-tips-installing-the-postgresql-client){: .external}.
+To use `psql`, the PostgreSQL client tools need to be installed on the local system. They can be installed with the full PostgreSQL package that is provided from [postgresql.org](https://www.postgresql.org/download/){: external}, as a [package from your operating system's package manager](https://www.ibm.com/products/tutorials/postgresql-tips-installing-the-postgresql-client){: external}.
 
-For more information about `psql`, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/app-psql.html){: .external}.
+For more information about `psql`, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/app-psql.html){: external}.
 
 Most instructions for installing the PostgreSQL tools assume you want the database installed too. It's a reasonable assumption if you're dealing with users who don't have access to PostgreSQL in the cloud or on a remote server.
 
