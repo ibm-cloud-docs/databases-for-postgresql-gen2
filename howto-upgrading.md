@@ -25,7 +25,7 @@ This topic describes major version upgrades for Gen 2 deployments. A version upg
 - Restoring from backup.
 - Upgrading from a read-only replica.
 
-When a major version of a database is nearing its End Of Life (EOL), it is advisable to upgrade to a current major version.
+When a major version of a database nears its End Of Life (EOL), upgrade to a current major version.
 
 Find the available versions of {{site.data.keyword.databases-for-postgresql}} in the [{{site.data.keyword.cloud_notm}} catalog](https://cloud.ibm.com/catalog) page, from the {{site.data.keyword.databases-for}} CLI plug-in command [`ibmcloud cdb deployables-show`](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference){: external}, or from the {{site.data.keyword.databases-for}} API [`/deployables`](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external} endpoint.
 

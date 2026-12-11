@@ -12,7 +12,7 @@ subcollection: databases-for-postgresql-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Performance
+# {{site.data.keyword.databases-for-postgresql}} performance
 {: #performance}
 
 [Gen 2]{: tag-purple}

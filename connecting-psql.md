@@ -11,7 +11,7 @@ subcollection: databases-for-postgresql-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Connecting with `psql`
+# Connecting to {{site.data.keyword.databases-for-postgresql}} with `psql`
 {: #connecting-psql}
 
 [Gen 2]{: tag-purple}

@@ -43,7 +43,7 @@ You can manually adjust the resources available to your {{site.data.keyword.data
 
 {{site.data.keyword.databases-for-postgresql}} deployments have two data members in a cluster, and resources are allocated to both members equally. For example, the minimum storage of a PostgreSQL deployment is 20840 MB, which equates to an initial size of 10240 MB per member. The minimum RAM for a PostgreSQL deployment per host and member is 20 GB.
 
-Billing is based on the _total_ resources that are allocated to the service.
+Billing is based on the _total_ resources that are allocated to the deployment.
 {: tip}
 
 ### Disk usage

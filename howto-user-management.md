@@ -25,12 +25,12 @@ As part of provisioning a new deployment in {{site.data.keyword.cloud}}, you can
 
 {{site.data.keyword.databases-for-postgresql}} deployments no longer include a default `admin` user. Instead, customers create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. These users come with necessary credentials to connect to and manage the deployment.
 
-## The manager user
+## The Manager user
 {: #user-manager}
 
-The `manager` user functions as a admin-like user and is automatically granted the PostgreSQL default role `pg_monitor`, which provides access to monitoring views and functions within the database. The created user has the CREATEROLE and CREATEDB privileges, inheriting permissions from both `ibm_admin` and `ibm_writer`, enabling broader access and management capabilities within the deployment.
+The `Manager` user functions as a admin-like user and is automatically granted the PostgreSQL default role `pg_monitor`, which provides access to monitoring views and functions within the database. The created user has the CREATEROLE and CREATEDB privileges, inheriting permissions from both `ibm_admin` and `ibm_writer`, enabling broader access and management capabilities within the deployment.
 
-The `manager`user (admin-like) comes with the following roles:
+The `Manager` user (admin-like) comes with the following roles:
 
 ```sh
 pg_read_all_data
@@ -45,13 +45,13 @@ pg_create_subscription
 ```
 {: pre}
 
-When the `manager` user (admin-like) creates a resource in a database, like a table, the user owns that object. Resources that are created by `manager` user are not accessible by other users, unless you expressly grant permissions to them.
+When the `Manager` user (admin-like) creates a resource in a database, like a table, the user owns that object. Resources that are created by `Manager` user are not accessible by other users, unless you expressly grant permissions to them.
 
-The biggest difference between the `manager` user and any other users you add to your deployment is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: .external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: .external} roles. The `pg_monitor` role provides a set of permissions that makes the `manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
+The biggest difference between the `Manager` user and any other users you add to your deployment is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: .external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: .external} roles. The `pg_monitor` role provides a set of permissions that makes the `Manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `Manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
 
-You can also use the `manager` user to grant the following two roles to other users on your deployment.
+You can also use the `Manager` user to grant the following two roles to other users on your deployment.
 
-To expose the ability to cancel queries to other database users, grant the pg_signal_backend role from the `manager` user. Use a command like:
+To expose the ability to cancel queries to other database users, grant the pg_signal_backend role from the `Manager` user. Use a command like:
 
 ```sh
 GRANT pg_signal_backend TO joe;
@@ -77,11 +77,11 @@ ALTER ROLE username WITH PASSWORD 'new_password';
 ```
 {: pre}
 
-### Creating the manager user in the CLI
+### Creating the Manager user in the CLI
 {: #user-management-create-manager-user-cli}
 {: cli}
 
-Use one of the following commands from the {{site.data.keyword.cloud_notm}} CLI {{site.data.keyword.databases-for}} plug-in to create the `manager` user.
+Use one of the following commands from the {{site.data.keyword.cloud_notm}} CLI {{site.data.keyword.databases-for}} plug-in to create the `Manager` user.
 
 ```sh
 ibmcloud resource service-key-create <service_key_name> --instance-name <instance_name> -p '{"role_crn": "crn:v1:bluemix:public:iam::::serviceRole:Manager"}'
@@ -173,7 +173,7 @@ Note that these users are not integrated with IAM controls, even if added to _Se
 ## Additional users and connection strings
 {: #creating_users}
 
-Access to your {{site.data.keyword.databases-for-postgresql}} deployment is not limited to the `manager` user. Additional users can be created using the CLI, with the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference), or the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api).
+Access to your {{site.data.keyword.databases-for-postgresql}} deployment is not limited to the `Manager` user. Additional users can be created using the CLI, with the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference), or the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api).
 
 All users on your deployment can use the connection strings, including connection strings for private endpoints.
 

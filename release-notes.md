@@ -14,7 +14,7 @@ content-type: release-note
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Release notes
+# Release notes for {{site.data.keyword.databases-for-postgresql}}
 {: #postgresql-relnotes}
 
 [Gen 2]{: tag-purple}
@@ -89,7 +89,7 @@ Enhanced Bring Your Own Key (BYOK) experience in the provisioning UI
 Customer-configurable server parameters now available
 : {{site.data.keyword.databases-for-postgresql_full}} Gen 2 now supports 14 customer-configurable PostgreSQL server parameters. You can set parameters at provisioning time and update them on a running instance. The configurable parameters include connection limits, logging thresholds, memory allocation, WAL, and replication settings, and pgAudit classes. For more information, see [Changing your PostgreSQL configuration](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-configure-parameters).
 
-## 01 September 2026
+## 1 September 2026
 {: #databases-for-postgresql-gen2-01sep2026}
 {: release-note}
 
@@ -97,7 +97,7 @@ Customer-configurable server parameters now available
 : {{site.data.keyword.databases-for-postgresql}} Gen 2 is now also available in Madrid (eu-es) and Sydney (au-syd) in addition to Mumbai (in-mum), Chennai (in-che) and Montreal (ca-mon). For more information, see [Overview of Gen 1 and Gen 2](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-overview-gen1-gen2#feature-differentiators).
 
 
-## 06 July 2026
+## 6 July 2026
 {: #databases-for-postgresql-gen2-06jul2026}
 {: release-note}
 
@@ -105,14 +105,14 @@ Customer-configurable server parameters now available
 : {{site.data.keyword.databases-for-postgresql}} Gen 2 is now also available in Frankfurt (eu-de), in addition to Mumbai (in-mum), Chennai (in-che) and Montreal (ca-mon). For more information, see [Overview of Gen 1 and Gen 2](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-overview-gen1-gen2#feature-differentiators).
 
 
-## 01 June 2026
+## 1 June 2026
 {: #databases-for-postgresql-gen2-01jun2026}
 {: release-note}
 
 {{site.data.keyword.databases-for-postgresql}} Gen 2 is now available in Mumbai
 : {{site.data.keyword.databases-for-postgresql}} Gen 2 is now also available in Mumbai (in-mum), in addition to Chennai - Airtel (in-che) and Montreal (ca-mon). For more information, see [Overview of Gen 1 and Gen 2](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-overview-gen1-gen2#feature-differentiators).
 
-## 02 March 2026
+## 2 March 2026
 {: #databases-for-postgresql-gen2-02mar2026}
 {: release-note}
 

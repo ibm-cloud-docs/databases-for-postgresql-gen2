@@ -47,7 +47,7 @@ Architectural differences represent permanent design changes in Gen 2. Gen 2 is 
 ## Feature parity roadmap
 {: #gen1-vs-gen2-feature-parity}
 
-The following list represents capabilities available in Gen 1 that are not yet available in Gen 2. These capabilities are actively being addressed as the service progresses toward full feature parity.
+The following list represents capabilities available in Gen 1 that are not yet available in Gen 2. These capabilities are actively being addressed as {{site.data.keyword.databases-for-postgresql}} progresses toward full feature parity.
 
 | Capability | Gen 2 status | Notes and workarounds |
 | --- | --- | --- |

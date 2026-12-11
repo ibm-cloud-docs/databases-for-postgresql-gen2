@@ -12,7 +12,7 @@ subcollection: databases-for-postgresql-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Provisioning
+# Provisioning {{site.data.keyword.databases-for-postgresql}} Gen 2
 {: #provisioning}
 
 [Gen 2]{: tag-purple}

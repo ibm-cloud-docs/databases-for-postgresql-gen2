@@ -77,7 +77,7 @@ In scenarios where a database becomes critically unhealthy, such as a server cra
 
 Workloads that programmatically access the cluster must follow the client availability retry logic to maintain availability.
 
-The service can perform controlled failovers during normal operation. These failovers are no-data-loss events but reset active connections. For up to 15 seconds, reconnections can fail. Service maintenance, for example, triggers a controlled failover. Unplanned failovers can also occur due to unforeseen events in the operating environment. These can take up to 45 seconds, but typically complete in less than 30 seconds.
+{{site.data.keyword.databases-for-postgresql}} can perform controlled failovers during normal operation. These failovers are no-data-loss events but reset active connections. For up to 15 seconds, reconnections can fail. Service maintenance, for example, triggers a controlled failover. Unplanned failovers can also occur due to unforeseen events in the operating environment. These can take up to 45 seconds, but typically complete in less than 30 seconds.
 
 #### High availability features
 {: #ha-features}
@@ -180,7 +180,7 @@ To find out more about responsibility ownership between the customer and {{site.
 ## Stay informed: {{site.data.keyword.IBM_notm}} notifications
 {: #ibm-service-notifications}
 
-Updates that affect customer workloads are communicated through {{site.data.keyword.cloud_notm}} notifications. To stay informed about planned maintenance, announcements, and release notes related to this service, see [Monitoring notifications and status](/docs/support?topic=support-viewing-status). In addition, regularly review the [Version policy](/docs/cloud-databases?topic=cloud-databases-versioning-policy) page for the latest updates on End-of-Life versions and dates.
+Updates that affect customer workloads are communicated through {{site.data.keyword.cloud_notm}} notifications. To stay informed about planned maintenance, announcements, and release notes related to {{site.data.keyword.databases-for-postgresql}}, see [Monitoring notifications and status](/docs/support?topic=support-viewing-status). In addition, regularly review the [Version policy](/docs/cloud-databases?topic=cloud-databases-versioning-policy) page for the latest updates on End-of-Life versions and dates.
 
 ## Additional guidance
 {: #ha_dr-guidance}

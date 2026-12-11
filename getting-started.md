@@ -366,7 +366,7 @@ As part of provisioning a new instance in {{site.data.keyword.cloud}}, you can u
 
 The `Manager` user functions as a admin-like user and is automatically granted the PostgreSQL default role `pg_monitor`, which provides access to monitoring views and functions within the database. The created user has the CREATEROLE and CREATEDB privileges, inheriting permissions from both `ibm_admin` and `ibm_writer`, enabling broader access and management capabilities within the deployment.
 
-The `manager`user (admin-like) comes with the following roles:
+The `Manager` user (admin-like) comes with the following roles:
 
 ```sh
 pg_read_all_data
@@ -474,7 +474,7 @@ ibmcloud resource service-key-delete <service_key_name>
 ```
 {: pre}
 
-### Change the manager password in the CLI
+### Change the Manager password in the CLI
 {: #manager_pw_set_cli}
 {: cli}
 
@@ -551,7 +551,7 @@ As part of provisioning a new instance in {{site.data.keyword.cloud}}, you can u
 
 The `Manager` user functions as a admin-like user and is automatically granted the PostgreSQL default role `pg_monitor`, which provides access to monitoring views and functions within the database. The created user has the CREATEROLE and CREATEDB privileges, inheriting permissions from both `ibm_admin` and `ibm_writer`, enabling broader access and management capabilities within the deployment.
 
-The `manager`user (admin-like) comes with the following roles:
+The `Manager` user (admin-like) comes with the following roles:
 
 ```sh
 pg_read_all_data
@@ -597,7 +597,7 @@ As part of provisioning a new instance in {{site.data.keyword.cloud}}, you can u
 
 The `Manager` user functions as a admin-like user and is automatically granted the PostgreSQL default role `pg_monitor`, which provides access to monitoring views and functions within the database. The created user has the CREATEROLE and CREATEDB privileges, inheriting permissions from both `ibm_admin` and `ibm_writer`, enabling broader access and management capabilities within the deployment.
 
-The `manager`user (admin-like) comes with the following roles:
+The `Manager` user (admin-like) comes with the following roles:
 
 ```sh
 pg_read_all_data

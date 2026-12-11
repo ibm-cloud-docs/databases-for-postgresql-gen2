@@ -12,7 +12,7 @@ subcollection: databases-for-postgresql-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Managing connections
+# Managing {{site.data.keyword.databases-for-postgresql}} connections
 {: #managing-connections}
 
 [Gen 2]{: tag-purple}
