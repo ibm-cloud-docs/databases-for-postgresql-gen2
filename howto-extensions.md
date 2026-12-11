@@ -18,6 +18,7 @@ List, install, and upgrade PostgreSQL extensions on {{site.data.keyword.database
 {: shortdesc}
 
 In PostgreSQL, extensions are modules that supply extra functions, operators, or types. Many extensions are available in {{site.data.keyword.databases-for-postgresql_full}}. To use them, connect to your deployment [with `psql`](/docs/databases-for-postgresql?topic=databases-for-postgresql-connecting-psql).
+{: shortdesc}
 
 ## Listing installed extensions
 {: #listing-installed-extensions}

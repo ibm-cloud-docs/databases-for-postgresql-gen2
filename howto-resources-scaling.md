@@ -30,6 +30,7 @@ To scale an [Isolated compute](/docs/cloud-databases?topic=cloud-databases-hosti
 {: terraform}
 
 You can manually adjust the resources available to your {{site.data.keyword.databases-for-postgresql_full}} deployment to suit your workload and the size of your data.
+{: shortdesc}
 
 **Note: Terraform scaling allocations are per member.**
 {: terraform}

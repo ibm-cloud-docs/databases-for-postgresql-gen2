@@ -25,7 +25,7 @@ completion-time: 30m
 
 [Gen 2]{: tag-purple}
 
-Provision a {{site.data.keyword.databases-for-postgresql_full}} Gen 2 instance, create a Manager user, connect through a VSI and VPE, and enable logging and monitoring.
+This tutorial guides you through the steps to quickly start by using {{site.data.keyword.databases-for-postgresql}} on the Gen 2 platform by provisioning an instance, setting up a secure connection through a VSI and VPE, and enabling logging and monitoring.
 {: shortdesc}
 
 Follow these steps to complete the tutorial: {: ui}
@@ -358,7 +358,7 @@ If you are using short-lived OAuth tokens, the token might expire during the pro
 {: ui}
 
 ### The `Manager` user
-{: #getting-started-manager-user}
+{: #manager-user-ui-description}
 
 As part of provisioning a new instance in {{site.data.keyword.cloud}}, you can use the service credential console page to create a user with different roles (Manager and Writer).
 

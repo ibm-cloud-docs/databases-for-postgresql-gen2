@@ -14,7 +14,7 @@ subcollection: databases-for-postgresql-gen2
 # Upgrading to a new major version
 {: #upgrading}
 
-Upgrade {{site.data.keyword.databases-for-postgresql_full}} to a new major version with an in-place upgrade, a backup restore, or a read-only replica. See the requirements.
+Upgrade your {{site.data.keyword.databases-for-postgresql}} deployment to a new major PostgreSQL version by using an in-place upgrade, a restore from backup, or a read-only replica.
 {: shortdesc}
 
 {{site.data.keyword.databases-for-postgresql}} provides three different upgrade paths:

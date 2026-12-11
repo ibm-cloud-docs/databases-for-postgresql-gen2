@@ -21,6 +21,7 @@ Learn what affects {{site.data.keyword.databases-for-postgresql_full}} performan
 {: shortdesc}
 
 {{site.data.keyword.databases-for-postgresql_full}} deployments can be both manually [scaled to your usage](/docs/databases-for-postgresql?topic=databases-for-postgresql-resources-scaling), or configured to [autoscale](/docs/databases-for-postgresql?topic=databases-for-postgresql-autoscaling) under certain resource conditions. There are several factors to consider when tuning the performance of your deployment.
+{: shortdesc}
 
 ## Monitoring your deployment
 {: #monitoring-deployment}

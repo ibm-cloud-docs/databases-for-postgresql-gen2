@@ -20,6 +20,7 @@ Connect an external application to {{site.data.keyword.databases-for-postgresql_
 {: shortdesc}
 
 Your applications and drivers use connection strings to make a connection to {{site.data.keyword.databases-for-postgresql_full}}. The service provides connection strings specifically for drivers and applications. Connection strings are displayed in the *Endpoints* panel of your deployment's *Overview*, and can also be retrieved from the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference ), and the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api).
+{: shortdesc}
 
 {{site.data.keyword.databases-for-postgresql}} deployments no longer include a default admin user. Instead, customers create users with 'Manager', 'Writer', or 'Reader' roles through the {{site.data.keyword.cloud}} service credential interface, available in the UI or CLI. This process generates credentials for connecting to the deployment. While these credentials can be used across multiple connections and applications, it is strongly recommended to create dedicated users for each application, tailored to their specific access requirements. For more information, see [Getting connection strings](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connection-strings).
 

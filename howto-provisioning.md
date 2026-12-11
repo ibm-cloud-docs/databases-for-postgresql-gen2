@@ -21,6 +21,7 @@ Provision a {{site.data.keyword.databases-for-postgresql_full}} Gen 2 deployment
 {: shortdesc}
 
 Provision an {{site.data.keyword.databases-for-postgresql_full}} deployment through the [catalog](https://cloud.ibm.com/catalog){: external}, the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference){: external}, the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external}, or through [Terraform](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/database){: external}.
+{: shortdesc}
 
 By default, all deployments are provisioned as highly available, standard two-member formations.
 {: note}

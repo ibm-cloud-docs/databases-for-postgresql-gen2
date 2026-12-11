@@ -19,7 +19,7 @@ content-type: release-note
 
 [Gen 2]{: tag-purple}
 
-Read the {{site.data.keyword.databases-for-postgresql}} Gen 2 release notes, grouped by date, to learn about the latest updates, new regions, and service changes.
+Use these release notes to learn about the latest updates to {{site.data.keyword.databases-for-postgresql}} that are grouped by date.
 {: shortdesc}
 
 ## 10 December 2026

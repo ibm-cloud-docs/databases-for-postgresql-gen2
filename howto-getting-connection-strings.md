@@ -17,7 +17,7 @@ subcollection: databases-for-postgresql-gen2
 
 [Gen 2]{: tag-purple}
 
-Get {{site.data.keyword.databases-for-postgresql_full}} connection strings from the console, CLI, or API, and learn what each section of a connection string contains.
+Get the connection strings for your {{site.data.keyword.databases-for-postgresql_full}} deployment from the console, the CLI, or the API so that your applications can connect.
 {: shortdesc}
 
 ## Getting connection strings in the UI

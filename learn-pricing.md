@@ -20,6 +20,7 @@ Understand {{site.data.keyword.databases-for-postgresql_full}} Gen 2 pricing, in
 {: shortdesc}
 
 A {{site.data.keyword.databases-for-postgresql}} deployment consists of a highly available PostgreSQL cluster with two data members, ensuring your data is replicated across both. Pricing is based on the total resources allocated to the deployment-disk storage, RAM, virtual CPU cores, and backup storage—calculated on an hourly prorated basis. Gen 2 instances require at least 5 GB of disk space, and the smallest configuration profile offers 4 vCPU cores.
+{: shortdesc}
 
 ## Using the pricing calculator
 {: #pricing-calc}

@@ -21,6 +21,7 @@ Set {{site.data.keyword.databases-for-postgresql_full}} Gen 2 configuration para
 {: shortdesc}
 
 You can configure database parameters at provisioning time and on a running instance using the API or CLI with {{site.data.keyword.databases-for-postgresql_full}} Gen 2. Some parameters require a **rolling restart** (each member restarted one at a time); others are applied immediately with no downtime.
+{: shortdesc}
 
 ## Provisioning a new instance with custom parameters
 {: #configure-parameters-provision}

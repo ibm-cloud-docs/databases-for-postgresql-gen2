@@ -20,6 +20,7 @@ Connect to {{site.data.keyword.databases-for-postgresql_full}} with psql. Instal
 {: shortdesc}
 
 Use `psql` for direct interaction and monitoring of the data structures that are created within the database. `psql` is also useful for testing and monitoring queries and performance, installing and modifying scripts, and other management activities.
+{: shortdesc}
 
 Ensure that the user connecting to the deployment has the role [`pg_monitor`](https://www.postgresql.org/docs/current/static/default-roles.html){: .external}, which allows access to PostgreSQL monitoring views and functions.
 

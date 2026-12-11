@@ -21,6 +21,7 @@ Create and manage {{site.data.keyword.databases-for-postgresql_full}} users with
 {: shortdesc}
 
 As part of provisioning a new deployment in {{site.data.keyword.cloud}}, you can use the service credential console page to create a user with different roles (Manager and Writer).
+{: shortdesc}
 
 {{site.data.keyword.databases-for-postgresql}} deployments no longer include a default `admin` user. Instead, customers create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. These users come with necessary credentials to connect to and manage the deployment.
 

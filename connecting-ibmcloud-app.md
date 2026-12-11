@@ -21,6 +21,7 @@ Bind a Kubernetes Service application to your {{site.data.keyword.databases-for-
 {: shortdesc}
 
 Applications running in {{site.data.keyword.cloud_notm}} can be bound to your {{site.data.keyword.databases-for-postgresql_full}} deployment.
+{: shortdesc}
 
 ## Connecting a Kubernetes Service application
 {: #connect-kubernetes}

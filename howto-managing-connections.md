@@ -21,6 +21,7 @@ Manage {{site.data.keyword.databases-for-postgresql_full}} connections: check th
 {: shortdesc}
 
 Connections to your {{site.data.keyword.databases-for-postgresql}} deployment use resources, so it is important to consider how many connections you need to tune your deployment's performance. PostgreSQL uses a `max_connections` setting to limit the number of connections (and resources that are consumed by connections) to prevent run-away connection behavior from overwhelming your deployment's resources.
+{: shortdesc}
 
 You can check the value of `max_connections` with your [Manager user](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-user-management) and [`psql`](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connecting-psql).
 
