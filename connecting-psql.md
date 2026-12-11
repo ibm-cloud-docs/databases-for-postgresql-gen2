@@ -72,7 +72,7 @@ This will install the PostgreSQL client.
 ### Installing `postgresql-client` on Red Hat Enterprise Linux
 {: #installing-psql-rh-linux}
 
-For Red Hat Enterprise Linux (or RHEL as it's usually written), there's a little more setup than with Ubuntu. For RHEL, the package manager is [`Yum`](https://docs.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum#doc-wrapper){: external}.
+For Red Hat Enterprise Linux (or RHEL as it's usually written), there's a little more setup than with Ubuntu. For RHEL, the package manager is [`Yum`](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-yum#doc-wrapper){: external}.
 
 First, you need to point `Yum` to the PostgreSQL repository, like this on RHEL/CentOS 8:
 
