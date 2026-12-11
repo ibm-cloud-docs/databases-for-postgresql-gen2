@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: export data, portability, pgdump, gen2
 
@@ -17,7 +17,7 @@ subcollection: databases-for-postgresql-gen2
 
 [Gen 2]{: tag-purple}
 
-[Data portability](#x2113280){: term} involves a set of tools, and procedures that enable customers to export the digital artifacts that would be needed to implement similar workload and data processing on different service providers or on-prem software. It includes procedures for copying and storing the service customer's content, including the related configuration used by the service to store and process the data, on customer's own location.
+[Data portability](#x2113280){: term} lets you export {{site.data.keyword.databases-for-postgresql}} data and configuration with pg_dump. Review the export formats and data ownership.
 {: shortdesc}
 
 ## Responsibilities
@@ -53,7 +53,7 @@ To access your {{site.data.keyword.databases-for-postgresql}} deployment and its
 Ensure that you are connected to the deployment containing the database you want to export. 
 
 ## Using `pg_dump`
-{: #ata-portability-pg_dump}
+{: #data-portability-pg-dump}
 
 On your database run `pg_dump` to create an SQL file, which can be used to re-create the database. At a minimum, `pg_dump` takes a hostname (`-h` flag), port number (`-p` flag), database name (`-d` flag), username (`-U` flag), and a file (or directory name) to write the dump to (`-f` flag). 
 
@@ -71,7 +71,7 @@ The `pg_dump` command offers more capabilities. For a complete list of capabilit
 Dumps can be generated as either script or archive files (use `t` option). Script dumps are plain-text SQL commands intended to be read with `psql`, while archive file dumps require `pg_restore` for reconstruction. Archive formats offer greater flexibility, allowing for selective restoration.
 {: .note}
 
- ### Additional migration option by using `pg_restore`
+### Additional migration option by using `pg_restore`
 {: #pg_restore}
   
  For TAR files containing separate SQL and data files, the `pg_restore` command provides a more flexible approach to database migration. An example of the `pg_restore` command is:
@@ -89,4 +89,4 @@ The exported data can be in plain text (`sql`) or archive files (`tar`), and bas
 ## Data ownership
 {: #data-ownership}
 
-All exported data are classified as Customer content and therefore apply to them the full customer ownership and licensing rights, as stated in [{{site.data.keyword.cloud}} Service Agreement](https://www.ibm.com/terms/?id=Z126-6304_WS).
+All exported data are classified as Customer content and therefore apply to them the full customer ownership and licensing rights, as stated in [{{site.data.keyword.cloud}} Service Agreement](https://www.ibm.com/support/customer/csol/terms/?id=Z126-6304_WS).

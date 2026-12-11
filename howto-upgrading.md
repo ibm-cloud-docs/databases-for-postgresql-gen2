@@ -1,11 +1,11 @@
 ---
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-27"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, databases, upgrading, major versions, postgresql new deployment, postgresql database version, postgresql major version
 
-subcollection: databases-for-postgresql
+subcollection: databases-for-postgresql-gen2
 
 ---
 
@@ -14,20 +14,25 @@ subcollection: databases-for-postgresql
 # Upgrading to a new major version
 {: #upgrading}
 
+Upgrade your {{site.data.keyword.databases-for-postgresql}} deployment to a new major PostgreSQL version by using an in-place upgrade, a restore from backup, or a read-only replica.
+{: shortdesc}
+
+This topic describes major version upgrades for Gen 2 deployments. A version upgrade changes the PostgreSQL version of your deployment. It is a different task from migrating a deployment from Gen 1 (Classic) to Gen 2 (VPC), which moves it to a new platform. For a comparison, see [Is upgrading the database version the same as migrating from Gen 1 to Gen 2?](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-faq#faq-version-vs-migration). To upgrade a Gen 1 deployment, see [Upgrading to a new major version](/docs/databases-for-postgresql?topic=databases-for-postgresql-upgrading). To migrate to Gen 2, see [Migrating {{site.data.keyword.databases-for-postgresql}} from Gen 1 to Gen 2](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrate-gen2-overview).
+
 {{site.data.keyword.databases-for-postgresql}} provides three different upgrade paths:
 
 - In-place upgrade to a new major version.
 - Restoring from backup.
 - Upgrading from a read-only replica.
 
-When a major version of a database is nearing its End Of Life (EOL), it is advisable to upgrade to a current major version.
+When a major version of a database nears its End Of Life (EOL), upgrade to a current major version.
 
 Find the available versions of {{site.data.keyword.databases-for-postgresql}} in the [{{site.data.keyword.cloud_notm}} catalog](https://cloud.ibm.com/catalog) page, from the {{site.data.keyword.databases-for}} CLI plug-in command [`ibmcloud cdb deployables-show`](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference){: external}, or from the {{site.data.keyword.databases-for}} API [`/deployables`](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external} endpoint.
 
 When you upgrade to a new instance, you also need to change the connection information in your application.
 {: note}
 
-In the following example commands, the full CRN of the database instance is required for the {id}. Since the CRN contains special characters, it must be *URL-encoded* to avoid a "not_found" error.
+In the following example commands, the full CRN of the database instance is required for the {id}. Since the CRN contains special characters, it must be _URL-encoded_ to avoid a "not_found" error.
 {: note}
 
 
@@ -43,17 +48,23 @@ Some extensions and logical replication objects are version-specific or depend o
 
 Review the following items before the upgrade:
 
-**Extensions**
+#### Extensions
+{: #upgrade-review-extensions}
+
 - `pg_repack`
 - `old_snapshot`
 - `wal2json`
 - `anon`
 - `PostGIS`
 
-**Replication slots**
+#### Replication slots
+{: #upgrade-review-replication-slots}
+
 - `Logical replication slots`
 
-**Application dependencies**
+#### Application dependencies
+{: #upgrade-review-app-dependencies}
+
 If you remove extensions or replication objects that your applications depend on, validate your data flows and application behavior before you proceed with the upgrade. Also consider the possible disruptions in your application logic that depends on specific PostgreSQL features.
 {: note}
 
@@ -93,14 +104,14 @@ Before upgrading:
 
 1. Ensure all pending WAL data has been consumed.
 2. Stop your application that uses the replication slot.
-3. Drop the replication slot(s):
+3. Drop each replication slot:
 
 ```sh
 SELECT pg_drop_replication_slot('your_slot_name');
 ```
 {: pre}
 
-After the upgrade, you can recreate the replication slots as needed. Note that `wal2json` is not installed via `CREATE EXTENSION` but is configured through database parameters (`wal_level`, `max_replication_slots`, `max_wal_senders`) and table permissions, which do not prevent upgrades.
+After the upgrade, you can recreate the replication slots as needed. Note that `wal2json` is not installed by using `CREATE EXTENSION` but is configured through database parameters (`wal_level`, `max_replication_slots`, `max_wal_senders`) and table permissions, which do not prevent upgrades.
 
 ### `anon`
 {: #upgrading-handling}
@@ -205,21 +216,20 @@ Review the following before you start the upgrade:
 
 - Verify that version upgrades are supported for your deployment by using the UI, API, CLI, or Terraform.
 
-  Example (CLI):
+    Example (CLI):
 
-  ```bash
-  ibmcloud cdb capability-show versions postgresql
-  ```
-  {: pre}
+    ```bash
+    ibmcloud cdb capability-show versions postgresql
+    ```
+    {: pre}
 
-- Review precheck requirements. The upgrade runs on the source deployment and is blocked
-if risks are detected. Ensure that:
+- Review precheck requirements. The upgrade runs on the source deployment and is blocked if risks are detected. Ensure that:
 
-  - The deployment is healthy
-  - At least 10% free disk space is available
-  - I/O utilization is below 90%
-  - Schema size and object counts are within supported limits
-  - Required extension and logical replication slot cleanup is complete
+    - The deployment is healthy
+    - At least 10% free disk space is available
+    - I/O utilization is below 90%
+    - Schema size and object counts are within supported limits
+    - Required extension and logical replication slot cleanup is complete
 
 - Review the https://www.postgresql.org/docs/release/ for compatibility changes that might affect your applications.
 - Downgrading to an earlier version is not supported.
@@ -229,9 +239,9 @@ if risks are detected. Ensure that:
 | Source PostgreSQL version | Supported in-place upgrade target |
 |--------------------------|-----------------------------------|
 | 18                       | Future major versions (when available) |
-{: caption="Supported in-place upgrade paths for Gen2" caption-side="bottom"}
+{: caption="Supported in-place upgrade paths for Gen 2" caption-side="bottom"}
 
-Gen2 starts with PostgreSQL 18. Upgrade paths to newer versions are added as they become supported. For earlier versions (14–17), see the /docs/databases-for-postgresql?topic=databases-for-postgresql-upgrading.
+Gen 2 starts with PostgreSQL 18. Upgrade paths to newer versions are added as they become supported. For earlier versions (14–17), see the /docs/databases-for-postgresql?topic=databases-for-postgresql-upgrading.
 {: .note}
 
 After the upgrade completes, your deployment runs a new PostgreSQL major version. Backups and PITR points from before the upgrade belong to the earlier version timeline and cannot be restored into the upgraded version.
@@ -283,18 +293,21 @@ To view available upgrade paths:
 ```sh
 ibmcloud cdb deployment-capability-show <NAME|CRN> versions
 ```
+{: pre}
 
 To start an upgrade:
 
 ```sh
 ibmcloud cdb deployment-version-upgrade <NAME|CRN> <TARGET_VERSION>
 ```
+{: pre}
 
 For command details:
 
 ```sh
 ibmcloud cdb deployment-version-upgrade --help
 ```
+{: pre}
 
 Use either `--expire-in` or `--expire-at` to set the expiration time.
 

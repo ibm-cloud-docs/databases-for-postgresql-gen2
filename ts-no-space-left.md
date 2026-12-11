@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-17"
+lastupdated: "2026-12-11"
 
 keywords: troubleshooting for PostgreSQL, postgresql max_connections, postgres max connections, postgresql connection pooling, postgres connection pooling, disk space, scaling considerations
 
@@ -21,7 +21,7 @@ content-type: troubleshoot
 
 [Gen 2]{: tag-purple}
 
-If you encounter a `No space left on device` error for your {{site.data.keyword.databases-for-postgresql_full}} deployment, review these solutions.
+If your {{site.data.keyword.databases-for-postgresql_full}} deployment is unreachable with a No space left on device error, review these solutions and scale your disk.
 {: shortdesc}
 
 Your deployment becomes unreachable and produces a `[Errno 28] No space left on device` error message.

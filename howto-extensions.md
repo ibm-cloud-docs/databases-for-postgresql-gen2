@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, databases, postgresql extensions, postgres extensions, ibm_extension , gen2
 
@@ -14,7 +14,11 @@ subcollection: databases-for-postgresql-gen2
 # Managing PostgreSQL extensions
 {: #extensions}
 
+List, install, and upgrade PostgreSQL extensions on {{site.data.keyword.databases-for-postgresql_full}}, and review extension notes and the list of available extensions.
+{: shortdesc}
+
 In PostgreSQL, extensions are modules that supply extra functions, operators, or types. Many extensions are available in {{site.data.keyword.databases-for-postgresql_full}}. To use them, connect to your deployment [with `psql`](/docs/databases-for-postgresql?topic=databases-for-postgresql-connecting-psql).
+{: shortdesc}
 
 ## Listing installed extensions
 {: #listing-installed-extensions}
@@ -31,11 +35,12 @@ postgres=> \dx
  plpgsql | 1.0     | pg_catalog | PL/pgSQL procedural language
 (1 row)
 ```
+{: screen}
 
 ## Installing extensions
 {: #installing-extensions}
 
-To install an extension on to a database use [`CREATE EXTENSION`](https://www.postgresql.org/docs/current/static/sql-createextension.html){: .external}. For example, to install `pg_stat_statements` on the `ibmclouddb` database, use the following command:
+To install an extension on to a database use [`CREATE EXTENSION`](https://www.postgresql.org/docs/current/sql-createextension.html){: .external}. For example, to install `pg_stat_statements` on the `ibmclouddb` database, use the following command:
 
 ```sh
 postgres=> CREATE EXTENSION pg_stat_statements;
@@ -57,6 +62,7 @@ postgres=> \dx
  plpgsql            | 1.0     | pg_catalog    | PL/pgSQL procedural language
 (2 rows)
 ```
+{: screen}
 
 Database extensions in PostgreSQL are managed per database. If you have multiple databases that you need to install an extension on, run the `CREATE` command on each database.
 
@@ -81,7 +87,7 @@ If there is a newer version of an extension available than the one you currently
 
 - For `pg_repack` to run reliably, your deployment should be on PostgreSQL 9.6 and above.
 - Any user can run `pg_repack`, but the command is only able to repack a table that they have permissions on.
-- `pg_repack` needs to take an exclusive lock on objects it is reorganizing at the end of the reorganization. If it can't get this lock after a certain period, it cancels all conflicting queries. If it can't do so, the reorg fails. By default, only the admin user on PostgreSQL 9.6 and greater is able to cancel conflicting queries. To expose the ability to cancel queries to other database users, grant the `pg_signal_backend` role [from the admin user](/docs/databases-for-postgresql?topic=databases-for-postgresql-user-management#the-admin-user).
+- `pg_repack` needs to take an exclusive lock on objects it is reorganizing at the end of the reorganization. If it can't get this lock after a certain period, it cancels all conflicting queries. If it can't do so, the reorg fails. By default, only the `Manager` user on PostgreSQL 9.6 and greater is able to cancel conflicting queries. To expose the ability to cancel queries to other database users, grant the `pg_signal_backend` role [from the `Manager` user](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-user-management#user-manager).
 
 
 ### pgaudit
@@ -108,7 +114,8 @@ postgres=> SELECT name FROM pg_available_extensions order by 1;
 {: pre}
 
 
-## PostgreSQL Extensions
+## PostgreSQL extensions
+{: #postgresql-extensions-list}
 
 | Name | Default Version | Installed Version | Comment |
 |------|-----------------|-------------------|---------|
@@ -178,3 +185,4 @@ postgres=> SELECT name FROM pg_available_extensions order by 1;
 | vector | 0.8.1 | 0.8.1 | vector data type and ivfflat and hnsw access methods |
 | vectorscale | 0.9.0 | | diskann access method for vector search |
 | xml2 | 1.2 | | XPath querying and XSLT |
+{: caption="Available PostgreSQL extensions with default and installed versions" caption-side="bottom"}

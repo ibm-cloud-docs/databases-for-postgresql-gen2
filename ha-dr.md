@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-15"
+lastupdated: "2026-12-11"
 
 keywords: HA, DR, high availability, disaster recovery, disaster recovery plan, disaster event, postgresql, single-zone, multi-zone
 subcollection: databases-for-postgresql-gen2
@@ -16,7 +16,7 @@ subcollection: databases-for-postgresql-gen2
 
 [Gen 2]{: tag-purple}
 
-[High availability](#x2284708){: term} (HA) is the ability for a service to remain operational and accessible in the presence of unexpected failures. [Disaster recovery](#x2113280){: term} is the process of recovering the service instance to a working state.
+Learn about [high availability](#x2284708){: term} (HA) and [disaster recovery](#x2113280){: term} for {{site.data.keyword.databases-for-postgresql}}, including deployment models and responsibilities.
 {: shortdesc}
 
 {{site.data.keyword.databases-for-postgresql}} is a regional service that fulfills the defined [Service Level Objectives (SLO)](/docs/resiliency?topic=resiliency-slo) with the Standard plan. For more information, see [Service Level Agreement (SLA)](https://www.ibm.com/support/customer/csol/terms/?id=i126-9268&lc=en). For more information about the available {{site.data.keyword.cloud_notm}} regions and data centers for {{site.data.keyword.databases-for-postgresql}}, see [Service and infrastructure availability by location](/docs/overview?topic=overview-services_region).
@@ -65,7 +65,7 @@ For production workloads requiring high availability, IBM recommends multi-zone 
 ### High availability architecture
 {: #ha-architecture}
 
-![Architecture](images/PostgreSQL_CDP_high_availability.svg){: caption="PostgreSQL architecture" caption-side="bottom"}
+![High availability architecture](images/PostgreSQL_CDP_high_availability.svg "Diagram of the PostgreSQL high availability architecture"){: caption="PostgreSQL architecture" caption-side="bottom"}
 
 {{site.data.keyword.databases-for-postgresql}} multi-zone deployments provide replication, failover, and high-availability features to protect your databases and data from infrastructure maintenance, upgrades, and failures. Multi-zone deployments distribute database members across availability zones within a region and are the recommended architecture for production workloads. Deployments contain a cluster with two members: a leader and a replica. The replica is kept up to date through asynchronous replication. A distributed consensus mechanism is used to maintain cluster state and handle failovers. If the leader becomes unreachable, the cluster initiates a failover, the replica is promoted to leader, and a new replica joins the cluster. The leader and replica are always in different zones. If the replica fails, a new replica is created. If a zone failure causes a member to fail, the new replica is created in a surviving zone.
 
@@ -77,7 +77,7 @@ In scenarios where a database becomes critically unhealthy, such as a server cra
 
 Workloads that programmatically access the cluster must follow the client availability retry logic to maintain availability.
 
-The service can perform controlled failovers during normal operation. These failovers are no-data-loss events but reset active connections. For up to 15 seconds, reconnections can fail. Service maintenance, for example, triggers a controlled failover. Unplanned failovers can also occur due to unforeseen events in the operating environment. These can take up to 45 seconds, but typically complete in less than 30 seconds.
+{{site.data.keyword.databases-for-postgresql}} can perform controlled failovers during normal operation. These failovers are no-data-loss events but reset active connections. For up to 15 seconds, reconnections can fail. Service maintenance, for example, triggers a controlled failover. Unplanned failovers can also occur due to unforeseen events in the operating environment. These can take up to 45 seconds, but typically complete in less than 30 seconds.
 
 #### High availability features
 {: #ha-features}
@@ -108,7 +108,7 @@ Configuring synchronous replication can significantly increase write latency and
 
 The general strategy for disaster recovery is to create a new database, like the `Restore` database in the following diagram. The contents of the new database can be a backup of the source database created before the disaster. 
 
-![Architecture](images/PostgreSQL_CDP_disaster_recovery.svg){: caption="PostgreSQL disaster recovery architecture" caption-side="bottom"}
+![Disaster recovery architecture](images/PostgreSQL_CDP_disaster_recovery.svg "Diagram of the PostgreSQL disaster recovery architecture"){: caption="PostgreSQL disaster recovery architecture" caption-side="bottom"}
 
 ### Disaster recovery features
 {: #dr-features}
@@ -180,11 +180,11 @@ To find out more about responsibility ownership between the customer and {{site.
 ## Stay informed: {{site.data.keyword.IBM_notm}} notifications
 {: #ibm-service-notifications}
 
-Updates that affect customer workloads are communicated through {{site.data.keyword.cloud_notm}} notifications. To stay informed about planned maintenance, announcements, and release notes related to this service, see [Monitoring notifications and status](/docs/support?topic=support-viewing-status). In addition, regularly review the [Version policy](/docs/cloud-databases?topic=cloud-databases-versioning-policy) page for the latest updates on End-of-Life versions and dates.
+Updates that affect customer workloads are communicated through {{site.data.keyword.cloud_notm}} notifications. To stay informed about planned maintenance, announcements, and release notes related to {{site.data.keyword.databases-for-postgresql}}, see [Monitoring notifications and status](/docs/support?topic=support-viewing-status). In addition, regularly review the [Version policy](/docs/cloud-databases?topic=cloud-databases-versioning-policy) page for the latest updates on End-of-Life versions and dates.
 
 ## Additional guidance
 {: #ha_dr-guidance}
 
 - [Understanding high availability for Cloud Databases](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-ha-dr)
 - [Understanding business continuity and disaster recovery for Cloud Databases](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-bc-dr)
-- [Managing connections - Databases for PostgreSQL](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-managing-connections)
+- [Managing connections - {{site.data.keyword.databases-for-postgresql}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-managing-connections)

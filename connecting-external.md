@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-07-01"
+lastupdated: "2026-12-11"
 
 keywords: postgresql drivers, python, java, javascript, certificate, postgresql connection string, postgresql connecting external application, postgresql python, Gen 2
 
@@ -16,9 +16,13 @@ subcollection: databases-for-postgresql-gen2
 
 [Gen 2]{: tag-purple}
 
-Your applications and drivers use connection strings to make a connection to {{site.data.keyword.databases-for-postgresql_full}}. The service provides connection strings specifically for drivers and applications. Connection strings are displayed in the *Endpoints* panel of your deployment's *Overview*, and can also be retrieved from the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference ), and the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api).
+Connect an external application to {{site.data.keyword.databases-for-postgresql_full}} by using Java, Python, or Node.js drivers, and set up TLS certificate verification.
+{: shortdesc}
 
-{{site.data.keyword.databases-for-postgresql}} deployments no longer include a default admin user. Instead, customers create users with 'Manager', 'Writer', or 'Reader' roles through the {{site.data.keyword.cloud}} service credential interface — available via the UI or CLI. This process generates credentials for connecting to the deployment. While these credentials can be used across multiple connections and applications, it is strongly recommended to create dedicated users for each application, tailored to their specific access requirements. For more information, see [Getting connection strings](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connection-strings).
+Your applications and drivers use connection strings to make a connection to {{site.data.keyword.databases-for-postgresql_full}}. {{site.data.keyword.databases-for-postgresql}} provides connection strings specifically for drivers and applications. Connection strings are displayed in the *Endpoints* panel of your deployment's *Overview*, and can also be retrieved from the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference ), and the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api).
+{: shortdesc}
+
+{{site.data.keyword.databases-for-postgresql}} deployments no longer include a default admin user. Instead, customers create users with 'Manager', 'Writer', or 'Reader' roles through the {{site.data.keyword.cloud}} service credential interface, available in the UI or CLI. This process generates credentials for connecting to the deployment. While these credentials can be used across multiple connections and applications, it is strongly recommended to create dedicated users for each application, tailored to their specific access requirements. For more information, see [Getting connection strings](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connection-strings).
 
 ## Connecting to your PostgreSQL deployment with a language's driver
 {: #connect-language-driver}
@@ -110,7 +114,7 @@ public class PGConnect {
 ```
 {: .codeblock}
 
-The following example uses the information from your connection string and the Python driver [`Psycopg2`](https://wiki.postgresql.org/wiki/Psycopg2_Tutorial){: .external} to connect to your database. This is just a simple connection example, without error handling or retry logic and might not be suitable for production.
+The following example uses the information from your connection string and the Python driver [`Psycopg2`](https://wiki.postgresql.org/wiki/Psycopg2_Tutorial){: .external} to connect to your database. This is a basic connection example, without error handling or retry logic and might not be suitable for production.
 
 ```python
 import psycopg2
@@ -194,7 +198,7 @@ All connections to {{site.data.keyword.databases-for-postgresql}} are TLS 1.2 en
 3. Save the certificate to a file. (You can use the name that is provided or your own file name).
 4. Provide the path to the certificate to the driver or client.
 
-![CLI Endpoints panel](images/cli-endpoints-pane.png){: caption="The CLI plug-in information tab" caption-side="bottom"}
+![CLI Endpoints panel](images/cli-endpoints-pane.png "Endpoints panel in the console with the CLI tab selected, showing the CLI endpoint, binary, arguments, environment, TLS certificate name, and TLS certificate, and a Download button"){: caption="The CLI plug-in information tab" caption-side="bottom"}
 
 ### CLI plug-in support for the service proprietary certificate
 {: #cli-support}
@@ -208,10 +212,10 @@ PostgreSQL has a vast array of language drivers. The table covers a few of the m
 
 | Language | Driver | Examples |
 | ------- | ------- | ------- |
-| PHP | `pgsql` | [Link](http://php.net/manual/en/pgsql.examples-basic.php){: .external} |
-| Ruby| `ruby-pg` | [Link](https://github.com/ged/ruby-pg){: .external} |
-| Ruby on Rails | Rails | [Link](http://edgeguides.rubyonrails.org/configuring.html#configuring-a-postgresql-database){: .external} |
-| C# | `ODBC` | [Link](https://wiki.postgresql.org/wiki/Using_Microsoft_.NET_with_the_PostgreSQL_Database_Server_via_ODBC){: .external} |
-| Go | `pq` | [Link](https://godoc.org/github.com/lib/pq){: .external} |
-| Node | `node-postgres` | [Link](https://node-postgres.com/){: .external} |
+| PHP | `pgsql` | [PHP pgsql examples](https://www.php.net/manual/en/pgsql.examples-basic.php){: .external} |
+| Ruby| `ruby-pg` | [ruby-pg on GitHub](https://github.com/ged/ruby-pg){: .external} |
+| Ruby on Rails | Rails | [Rails PostgreSQL configuration guide](http://edgeguides.rubyonrails.org/configuring.html#configuring-a-postgresql-database){: .external} |
+| C# | `ODBC` | [Using .NET with PostgreSQL through ODBC](https://wiki.postgresql.org/wiki/Using_Microsoft_.NET_with_the_PostgreSQL_Database_Server_via_ODBC){: .external} |
+| Go | `pq` | [pq documentation](https://pkg.go.dev/github.com/lib/pq){: .external} |
+| Node | `node-postgres` | [node-postgres documentation](https://node-postgres.com/){: .external} |
 {: caption="PostgreSQL drivers" caption-side="bottom"}

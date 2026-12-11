@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: troubleshooting for PostgreSQL, postgresql max_connections, postgres max connections, postgresql connection pooling, postgres connection pooling
 
@@ -14,7 +14,7 @@ content-type: troubleshoot
 
 {{site.data.keyword.attribute-definition-list}}
 
-# How do I increase the max_connections on my {{site.data.keyword.databases-for-postgresql_full}} deployment?
+# How do I increase the max_connections on my {{site.data.keyword.databases-for-postgresql}} deployment?
 {: #troubleshoot-max-connect}
 {: troubleshoot}
 {: support}

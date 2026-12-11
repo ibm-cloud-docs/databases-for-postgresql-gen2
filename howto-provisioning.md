@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-20"
+lastupdated: "2026-12-11"
 
 keywords: provision cloud databases, terraform, provisioning parameters, cli, resource controller api, provision PostgreSQL, Gen 2, single node, single member, non-ha, single zone
 
@@ -12,12 +12,16 @@ subcollection: databases-for-postgresql-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Provisioning
+# Provisioning {{site.data.keyword.databases-for-postgresql}} Gen 2
 {: #provisioning}
 
 [Gen 2]{: tag-purple}
 
+Provision a {{site.data.keyword.databases-for-postgresql_full}} Gen 2 deployment from the console, CLI, API, or Terraform, and review hosting models and single-node use.
+{: shortdesc}
+
 Provision an {{site.data.keyword.databases-for-postgresql_full}} deployment through the [catalog](https://cloud.ibm.com/catalog){: external}, the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference){: external}, the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external}, or through [Terraform](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/database){: external}.
+{: shortdesc}
 
 By default, all deployments are provisioned as highly available, standard two-member formations.
 {: note}
@@ -164,7 +168,7 @@ Before provisioning, follow the instructions provided in the documentation to in
     ```
     {: pre}
 
-    Provision a {{site.data.keyword.databases-for-postgresql}} Isolated instance with the same `"members_host_flavor"` -p parameter, setting it to the desired Isolated size. Available hosting sizes and their `members_host_flavor value` parameters are listed in [Table 2](#host-flavor-parameter-cli). For example, `{"members_host_flavor": "b3c.4x16.encrypted"}`. Note that since the host flavor selection includes CPU and RAM sizes (`b3c.4x16.encrypted` is 4 CPU and 16 RAM), this request does not accept both, an Isolated size selection and separate CPU and RAM allocation selections.
+    Provision a {{site.data.keyword.databases-for-postgresql}} Isolated instance with the same `"members_host_flavor"` -p parameter, setting it to the desired Isolated size. Available hosting sizes and their `members_host_flavor value` parameters are listed in [Table 2](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-provisioning&interface=cli#host-flavor-parameter-cli). For example, `{"members_host_flavor": "b3c.4x16.encrypted"}`. Note that since the host flavor selection includes CPU and RAM sizes (`b3c.4x16.encrypted` is 4 CPU and 16 RAM), this request does not accept both, an Isolated size selection and separate CPU and RAM allocation selections.
 
     ```sh
     ibmcloud resource service-instance-create test-database databases-for-postgresql enterprise us-south -p '{"members_host_flavor": "b3c.4x16.encrypted"}' --service-endpoints="private"
@@ -182,7 +186,7 @@ Before provisioning, follow the instructions provided in the documentation to in
     | `RESOURCE_GROUP` | The Resource group name. The default value is `default`. | -g |
     | `--parameters` | JSON file or JSON string of parameters to create service instance | -p |
     | `members_host_flavor` | To provision an Isolated Compute instance, use `{"members_host_flavor": "<members_host_flavor value>"}`. For Isolated Compute, select desired CPU and RAM configuration. For more information, see the following table or [Hosting models](/docs/cloud-databases?topic=cloud-databases-hosting-models).| |
-  | `members` | Set to `1` to provision a single-node, non-HA formation. Omit this parameter or set it to `2` to provision the default high-availability formation. | |
+    | `members` | Set to `1` to provision a single-node, non-HA formation. Omit this parameter or set it to `2` to provision the default high-availability formation. | |
     | `--service-endpoints` [Required]{: tag-red} | Supports only `private`. |  |
     {: caption="Basic command format fields" caption-side="top"}
 
@@ -247,7 +251,8 @@ Before provisioning, follow the instructions provided in the documentation to in
 
 
     - (Optional) Deleting a service instance
-    Delete an instance by running a command like this one:
+
+      Delete an instance by running a command like this one:
 
       ```sh
       ibmcloud resource service-instance-delete <INSTANCE_NAME_OR_CRN>
@@ -302,7 +307,7 @@ ibmcloud resource service-instance-create databases-for-postgresql <INSTANCE_NAM
 {: #provision-controller-api}
 {: api}
 
-Follow these steps to provision by using the [Resource Controller API](https://cloud.ibm.com/apidocs/resource-controller/resource-controller){: external}.
+Follow these steps to provision by using the [Resource Controller API](/docs/apis/resource-controller/resource-controller).
 
 1. Obtain an [IAM token from your API token](https://cloud.ibm.com/apidocs/resource-controller/resource-controller#authentication){: external}.
 2. You need to know the ID of the resource group that you would like to deploy to. Use this command to obtain a list of resource groups in your account:
@@ -473,7 +478,7 @@ Follow these steps to provision by using the [Resource Controller API](https://c
     ```
     {: pre}
 
-    Provision a {{site.data.keyword.databases-for-postgresql}} Isolated instance with the same `"members_host_flavor"` parameter, setting it to the desired Isolated size. Available hosting sizes and their `members_host_flavor value` parameters are listed in [Table 2](#host-flavor-parameter-api). For example, `{"members_host_flavor": "b3c.4x16.encrypted"}`. Note that since the host flavor selection includes CPU and RAM sizes (`b3c.4x16.encrypted` is 4 CPU and 16 RAM), this request does not accept both, an Isolated size selection and separate CPU and RAM allocation selections.
+    Provision a {{site.data.keyword.databases-for-postgresql}} Isolated instance with the same `"members_host_flavor"` parameter, setting it to the desired Isolated size. Available hosting sizes and their `members_host_flavor value` parameters are listed in [Table 2](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-provisioning&interface=api#host-flavor-parameter-api). For example, `{"members_host_flavor": "b3c.4x16.encrypted"}`. Note that since the host flavor selection includes CPU and RAM sizes (`b3c.4x16.encrypted` is 4 CPU and 16 RAM), this request does not accept both, an Isolated size selection and separate CPU and RAM allocation selections.
 
     ```sh
     curl -X POST \
@@ -565,7 +570,7 @@ Select the [hosting model](/docs/cloud-databases?topic=cloud-databases-hosting-m
 {: #provisioning-isolated-computer-terraform}
 {: terraform}
 
-Provision a {{site.data.keyword.databases-for-postgresql}} Isolated instance with the same `"host_flavor"` parameter, setting it to the desired Isolated size. Available hosting sizes and their `host_flavor value` parameters are listed in [Table 1](#host-flavor-parameter-terraform). For example, `{"host_flavor": "b3c.4x16.encrypted"}`. Note that since the host flavor selection includes CPU and RAM sizes (`b3c.4x16.encrypted` is 4 CPU and 16 RAM), this request does not accept both, an Isolated size selection and separate CPU and RAM allocation selections.
+Provision a {{site.data.keyword.databases-for-postgresql}} Isolated instance with the same `"host_flavor"` parameter, setting it to the desired Isolated size. Available hosting sizes and their `host_flavor value` parameters are listed in [Table 1](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-provisioning&interface=terraform#host-flavor-parameter-terraform). For example, `{"host_flavor": "b3c.4x16.encrypted"}`. Note that since the host flavor selection includes CPU and RAM sizes (`b3c.4x16.encrypted` is 4 CPU and 16 RAM), this request does not accept both, an Isolated size selection and separate CPU and RAM allocation selections.
 
 Gen 2 does not provide a default administrator user or password. Create a service credential with the **Manager** role using `ibm_resource_key` to generate database credentials after provisioning.
 {: note}

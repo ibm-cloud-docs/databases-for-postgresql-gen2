@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, databases, postgresql connection strings, postgresql connection ibm application, Gen 2
 
@@ -17,7 +17,11 @@ subcollection: databases-for-postgresql-gen2
 
 [Gen 2]{: tag-purple}
 
+Bind a Kubernetes Service application to your {{site.data.keyword.databases-for-postgresql_full}} deployment and read its connection strings from the binding secret.
+{: shortdesc}
+
 Applications running in {{site.data.keyword.cloud_notm}} can be bound to your {{site.data.keyword.databases-for-postgresql_full}} deployment.
+{: shortdesc}
 
 ## Connecting a Kubernetes Service application
 {: #connect-kubernetes}
@@ -62,4 +66,4 @@ When you bind your application to Kubernetes Service, it creates an environment 
 
 The [Connection strings](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connection-strings&interface=ui#connection-string-breakdown) page contains a reference of the JSON fields.
 
-For more information, see the [Kubernetes service documentation](https://cloud.ibm.com/docs/containers?topic=containers-service-binding#reference_secret).
+For more information, see the [Kubernetes service documentation](/docs/containers?topic=containers-service-binding#reference_secret).

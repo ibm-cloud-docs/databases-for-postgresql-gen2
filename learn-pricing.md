@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-04-14"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, gen 2, pricing
 
@@ -11,12 +11,16 @@ subcollection: databases-for-postgresql-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Pricing
+# {{site.data.keyword.databases-for-postgresql}} Gen 2 pricing
 {: #pricing}
 
 [Gen 2]{: tag-purple}
 
+Understand {{site.data.keyword.databases-for-postgresql_full}} Gen 2 pricing, including hourly resource charges, backup costs, and scaling per member, and estimate costs.
+{: shortdesc}
+
 A {{site.data.keyword.databases-for-postgresql}} deployment consists of a highly available PostgreSQL cluster with two data members, ensuring your data is replicated across both. Pricing is based on the total resources allocated to the deployment-disk storage, RAM, virtual CPU cores, and backup storage—calculated on an hourly prorated basis. Gen 2 instances require at least 5 GB of disk space, and the smallest configuration profile offers 4 vCPU cores.
+{: shortdesc}
 
 ## Using the pricing calculator
 {: #pricing-calc}
@@ -74,6 +78,6 @@ With large deployments and frequent writes, you may exceed the free tier after t
 | Resource | Minimum | Maximum | Scaling granularity (API/CLI) |
 | ---------- | ----- | ----- | ------- |
 | Disk | 10 GB per member | 9600 GB per member | 1024 MB per member |
-| RAM | 16 GB | 240 GB | Isolated Compute – Resource scaling via T-shirt sizes |
-| CPU | 4 vCPU | 48 vCPU| Isolated Compute – Resource scaling via T-shirt sizes |
+| RAM | 16 GB | 240 GB | Isolated Compute – Resource scaling through T-shirt sizes |
+| CPU | 4 vCPU | 48 vCPU| Isolated Compute – Resource scaling through T-shirt sizes |
 {: caption="Scaling limits" caption-side="top"}

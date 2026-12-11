@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: troubleshooting for PostgreSQL, connecting postgresql deployment, postgres endpoints
 
@@ -21,7 +21,7 @@ content-type: troubleshoot
 
 [Gen 2]{: tag-purple}
 
-If you encounter errors when connecting to your {{site.data.keyword.databases-for-postgresql_full}} deployment, review these common causes and resolutions.
+If you can't connect to your {{site.data.keyword.databases-for-postgresql_full}} deployment or you see connection errors, review these common causes and resolutions.
 {: shortdesc}
 
 You receive an error message or fail to connect to a {{site.data.keyword.databases-for-postgresql}} deployment.  If reviewing application logs, you might see errors that mention intermittent connection timeouts or unable to connect.

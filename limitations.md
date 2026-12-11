@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-11"
 
 keywords: postgresql gen 2 differences, postgresql gen 2 limitations, cloud databases gen 2 postgresql, gen 1 vs gen 2
 
@@ -19,7 +19,7 @@ content-type: reference
 
 [Gen 2]{: tag-purple}
 
-Building upon the [Overview of Gen 1 (Classic) and Gen 2 (VPC)](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-overview-gen1-gen2), this reference details the functional comparison between {{site.data.keyword.databases-for-postgresql}} Generation 1 (Classic) and Generation 2 (VPC).
+Compare {{site.data.keyword.databases-for-postgresql}} Gen 1 (Classic) and Gen 2 (VPC), including permanent architectural differences and the Gen 2 feature roadmap.
 {: shortdesc}
 
 To help you design, provision, and migrate workloads effectively, this guide is organized into two distinct sections:
@@ -47,7 +47,7 @@ Architectural differences represent permanent design changes in Gen 2. Gen 2 is 
 ## Feature parity roadmap
 {: #gen1-vs-gen2-feature-parity}
 
-The following list represents capabilities available in Gen 1 that are not yet available in Gen 2. These capabilities are actively being addressed as the service progresses toward full feature parity.
+The following list represents capabilities available in Gen 1 that are not yet available in Gen 2. These capabilities are actively being addressed as {{site.data.keyword.databases-for-postgresql}} progresses toward full feature parity.
 
 | Capability | Gen 2 status | Notes and workarounds |
 | --- | --- | --- |

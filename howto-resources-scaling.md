@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, scaling, memory, disk IOPS, CPU, postgresql dedicated cores, scaling postgresql
 
@@ -17,6 +17,9 @@ subcollection: databases-for-postgresql-gen2
 
 [Gen 2]{: tag-purple}
 
+Scale disk, memory, and vCPU for a {{site.data.keyword.databases-for-postgresql_full}} Gen 2 deployment in the console, CLI, or API, and review the scaling considerations.
+{: shortdesc}
+
 To scale an [Isolated compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=cli#hosting-models-iso-compute-cli) host flavor instance, set the relevant `hostflavor` parameter to the Isolated Compute size you're targeting, such as "b3c.4x16.encrypted". As this includes vCPU and RAM allocation selections, do not separately select vCPU and RAM.
 {: cli}
 
@@ -27,6 +30,7 @@ To scale an [Isolated compute](/docs/cloud-databases?topic=cloud-databases-hosti
 {: terraform}
 
 You can manually adjust the resources available to your {{site.data.keyword.databases-for-postgresql_full}} deployment to suit your workload and the size of your data.
+{: shortdesc}
 
 **Note: Terraform scaling allocations are per member.**
 {: terraform}
@@ -39,7 +43,7 @@ You can manually adjust the resources available to your {{site.data.keyword.data
 
 {{site.data.keyword.databases-for-postgresql}} deployments have two data members in a cluster, and resources are allocated to both members equally. For example, the minimum storage of a PostgreSQL deployment is 20840 MB, which equates to an initial size of 10240 MB per member. The minimum RAM for a PostgreSQL deployment per host and member is 20 GB.
 
-Billing is based on the _total_ resources that are allocated to the service.
+Billing is based on the _total_ resources that are allocated to the deployment.
 {: tip}
 
 ### Disk usage
@@ -79,17 +83,17 @@ If you find that your database workloads need more vCPU resources, you can scale
 - If you find consistent trends in resource usage or want to scale when certain resource thresholds are reached, enable [autoscaling](/docs/databases-for-postgresql?topic=databases-for-postgresql-autoscaling) on your deployment.
 - {{site.data.keyword.databases-for-postgresql}} is designed to balance work load across a cluster and can benefit from being horizontally scaled. If you are concerned about performance, check out [Adding PostgreSQL members](/docs/databases-for-postgresql?topic=databases-for-postgresql-horizontal-scaling).
 
-## Review current resources and hosting model
+## Review current resources and hosting model in the UI
 {: #review-resources-ui}
 {: ui}
 
-In the **Resources** tab, you find both **Hosting model** and **Resource allocations** tiles. These tiles reflect your current resources and hosting model. Select *Configure* to adjust the settings in each tile.
+In the **Resources** tab, you find both **Hosting model** and **Resource allocations** tiles. These tiles reflect your current resources and hosting model. Select _Configure_ to adjust the settings in each tile.
 
 ## Scaling in the UI
 {: #resources-scaling-ui}
 {: ui}
 
-In the **Resources** tab of the UI, select *Configure* on the **Resource allocations** tile. This opens up a panel where you can adjust your resources.
+In the **Resources** tab of the UI, select _Configure_ on the **Resource allocations** tile. This opens up a panel where you can adjust your resources.
 
 Look for a "Host sizes" table, where you can select the vCPU and RAM configuration per member for your database.
 
@@ -97,16 +101,16 @@ The "Disk (GB/member)" slider is your disk selection per member. Drag the slider
 
 Members is the number of members of your database. For PostgreSQL, members are set to 2.
 
-Review your total estimated cost in the calculator on the bottom. Note that if you have grandfathered costs, also known as legacy pricing structure, scaling your database instance removes some or all of your legacy pricing. For more information on grandfathering and when it ends, see [Gradfathering transition timeline](https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-hosting-model-transition&interface=ui#hosting-model-transition-timeline-may25).
+Review your total estimated cost in the calculator on the bottom. Note that if you have grandfathered costs, also known as legacy pricing structure, scaling your database instance removes some or all of your legacy pricing. For more information on grandfathering and when it ends, see [Gradfathering transition timeline](/docs/cloud-databases?topic=cloud-databases-hosting-model-transition&interface=ui#hosting-model-transition-timeline-may25).
 
-After you are done, click *Apply changes* to trigger the scaling operation.
+After you are done, click _Apply changes_ to trigger the scaling operation.
 
 
-## Review current resources and hosting model
+## Review current resources and hosting model in the CLI
 {: #review-resources-cli}
 {: cli}
 
-To interact with {{site.data.keyword.databases-for}} on Gen 2 via the CLI you must utilize the IBM Cloud Resource Controller's CLI. For more information, see the [General IBM Cloud CLI (ibmcloud) commands](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_cli). To get information about a particular instance, use the following command:
+To interact with {{site.data.keyword.databases-for}} on Gen 2 by using the CLI, you must use the IBM Cloud Resource Controller's CLI. For more information, see the [General IBM Cloud CLI (ibmcloud) commands](/docs/cli?topic=cli-ibmcloud_cli). To get information about a particular instance, use the following command:
 
 ```sh
 ibmcloud resource service-instance <INSTANCE_NAME> -o JSON
@@ -162,7 +166,7 @@ The host_flavor parameter defines your Compute sizing. Input the appropriate val
 | 16x64     | 16 vCPU x 64 GB RAM  | b3c.16x64.encrypted       |
 {: caption="Flex profile CLI selections" caption-side="bottom"}
 
-## Review current resources and hosting model
+## Review current resources and hosting model in the API
 {: #review-resources-api}
 {: api}
 
@@ -175,7 +179,7 @@ curl -X GET https://api.{region}.databases.cloud.ibm.com/v5/ibm/deployments/{id}
 ```
 {: pre}
 
-To view the current and scalable resources on a deployment, use the [/deployments/{id}/groups](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api) endpoint. Note that this command will also reveal if your database is a [Shared Compute](https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-shared-compute-ui) or [Isolated Compute](https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) instance through the `host_flavor` attribute. If the `host_flavor` is null, it is on an old style hosting model.
+To view the current and scalable resources on a deployment, use the [/deployments/{id}/groups](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api) endpoint. Note that this command will also reveal if your database is a [Shared Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-shared-compute-ui) or [Isolated Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) instance through the `host_flavor` attribute. If the `host_flavor` is null, it is on an old style hosting model.
 
 ```sh
 curl -X GET -H "Authorization: Bearer $APIKEY" 'https://api.{region}.databases.cloud.ibm.com/v5/ibm/deployments/{id}/groups'
@@ -241,7 +245,7 @@ The host_flavor parameter defines your Compute sizing. Choose the appropriate va
 | 16x64     | 16 vCPU x 64 GB RAM  | b3c.16x64.encrypted       |
 {: caption="Flex profile API selections" caption-side="bottom"}
 
-### The `host_flavor` parameter
+### The `host_flavor` parameter in Terraform
 {: #host-flavor-parameter-terraform}
 {: terraform}
 
@@ -271,7 +275,7 @@ The host_flavor parameter defines your Compute sizing. Input the appropriate val
 | 16x64     | 16 vCPU x 64 GB RAM  | b3c.16x64.encrypted       |
 {: caption="Flex profile Terraform selections" caption-side="bottom"}
 
-## Review current resources and hosting model
+## Review current resources and hosting model in Terraform
 {: #review-resources-terraform}
 {: terraform}
 

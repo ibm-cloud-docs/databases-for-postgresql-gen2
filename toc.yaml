@@ -18,8 +18,10 @@ toc:
       - include: ../cloud-databases-gen2/overview.md
       - limitations.md
       - include: ../cloud-databases-gen2/isolated-compute.md
-      - learn-performance.md
-      - learn-pricing.md
+      - topic: learn-performance.md
+        navtitle: Performance
+      - topic: learn-pricing.md
+        navtitle: Pricing
       - release-notes.md
       - link:
           label: Gen 1 docs
@@ -30,7 +32,8 @@ toc:
       - topic: migrate-to-gen2.md
         navtitle: Migrating to Gen 2
       - include: ../cloud-databases-gen2/closures.md
-      - howto-provisioning.md
+      - topic: howto-provisioning.md
+        navtitle: Provisioning
       - include: ../cloud-databases-gen2/single-node.md
       - topicgroup:
           label: Managing backups
@@ -43,7 +46,8 @@ toc:
           topics:
           - include: ../cloud-databases-gen2/private-connections.md
           - howto-getting-connection-strings.md
-          - connecting-psql.md
+          - topic: connecting-psql.md
+            navtitle: Connecting with `psql`
           - connecting-ibmcloud-app.md
           - connecting-external.md
       - howto-user-management.md
@@ -51,7 +55,8 @@ toc:
           label: Managing resources
           topics:
           - howto-resources-scaling.md
-          - howto-managing-connections.md
+          - topic: howto-managing-connections.md
+            navtitle: Managing connections
       - topicgroup:
           label: Configuring PostgreSQL
           topics:
