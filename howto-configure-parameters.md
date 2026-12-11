@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-09-28"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, databases, config, server parameters, configuration, gen2, max_connections, wal_level, shared_buffers, pgaudit, logical replication, postgresql parameters, changing configuration, updating parameters
 
@@ -16,6 +16,9 @@ subcollection: databases-for-postgresql-gen2
 {: #configure-parameters}
 
 [Gen 2]{: tag-purple}
+
+Set {{site.data.keyword.databases-for-postgresql_full}} Gen 2 configuration parameters when you provision a deployment or on a running instance by using the CLI or API.
+{: shortdesc}
 
 You can configure database parameters at provisioning time and on a running instance using the API or CLI with {{site.data.keyword.databases-for-postgresql_full}} Gen 2. Some parameters require a **rolling restart** (each member restarted one at a time); others are applied immediately with no downtime.
 
@@ -335,7 +338,7 @@ Comma-separated list of statement classes to audit:
 | misc_set | SET statements only |
 | all | All of the previous statement classes |
 | none | Disables session audit logging |
-{: caption="pgaudit.log event classes" caption-side="bottom"}
+{: caption="pgaudit log event classes" caption-side="bottom"}
 
 Using all or write on busy instances can generate high log volumes.
 {: .important}

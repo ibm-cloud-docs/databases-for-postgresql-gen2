@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, databases, postgresql connection strings, postgresql connection ibm application, Gen 2
 
@@ -16,6 +16,9 @@ subcollection: databases-for-postgresql-gen2
 {: #ibmcloud-app}
 
 [Gen 2]{: tag-purple}
+
+Bind a Kubernetes Service application to your {{site.data.keyword.databases-for-postgresql_full}} deployment and read its connection strings from the binding secret.
+{: shortdesc}
 
 Applications running in {{site.data.keyword.cloud_notm}} can be bound to your {{site.data.keyword.databases-for-postgresql_full}} deployment.
 

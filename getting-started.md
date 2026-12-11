@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-11"
 
 keywords: postgresql gui, postgresql, postgres, postgresql cloud database, postgres getting started, Gen 2
 
@@ -25,14 +25,15 @@ completion-time: 30m
 
 [Gen 2]{: tag-purple}
 
-This tutorial guides you through the steps to quickly start by using {{site.data.keyword.databases-for-postgresql}} on the Gen 2 platform by provisioning an instance, setting up a secure connection through a VSI and VPE, and enabling logging and monitoring.
+Provision a {{site.data.keyword.databases-for-postgresql_full}} Gen 2 instance, create a Manager user, connect through a VSI and VPE, and enable logging and monitoring.
+{: shortdesc}
 
 Follow these steps to complete the tutorial: {: ui}
 
 * [Before you begin](#prereqs)
 * [Step 1: Provision through the console](#provision_instance_ui)
-* [Step 2: Creating the `Manager` user via the console](#manager_user_ui)
-* [Step 3: Create a connection](#private_connect_setup_ui)
+* [Step 2: Creating the `Manager` user by using the console](#manager_user_ui)
+* [Step 3: Create a connection by using the console](#private_connect_setup_ui)
 * [Step 4: Connect {{site.data.keyword.mon_full_notm}}](#connect_monitoring_ui)
 * [Step 5: Connect {{site.data.keyword.atracker_full}}](#activity_tracker_ui)
 * [Next Steps](#next_steps)
@@ -42,8 +43,8 @@ Follow these steps to complete the tutorial: {: cli}
 
 * [Before you begin](#prereqs)
 * [Step 1: Provision through the CLI](#provision_instance_cli)
-* [Step 2: Creating the `Manager` user via CLI](#manager_user_cli)
-* [Step 3: Create a connection](#private_connect_setup_cli)
+* [Step 2: Creating the `Manager` user by using the CLI](#manager_user_cli)
+* [Step 3: Create a connection by using the CLI](#private_connect_setup_cli)
 * [Step 4: Connect {{site.data.keyword.mon_full_notm}}](#connect_monitoring_cli)
 * [Step 5: Connect {{site.data.keyword.atracker_full}}](#activity_tracker_cli)
 * [Next Steps](#next_steps)
@@ -53,8 +54,8 @@ Follow these steps to complete the tutorial: {: api}
 
 * [Before you begin](#prereqs)
 * [Step 1: Provision through the API](#provision_instance_api)
-* [Step 2: Creating the `Manager` user via API](#manager_user_api)
-* [Step 3: Create a connection](#private_connect_setup_api)
+* [Step 2: Creating the `Manager` user by using the API](#manager_user_api)
+* [Step 3: Create a connection by using the API](#private_connect_setup_api)
 * [Step 4: Connect {{site.data.keyword.mon_full_notm}}](#connect_monitoring_api)
 * [Step 5: Connect {{site.data.keyword.atracker_full}}](#activity_tracker_api)
 * [Next Steps](#next_steps)
@@ -64,8 +65,8 @@ Follow these steps to complete the tutorial: {: terraform}
 
 * [Before you begin](#prereqs)
 * [Step 1: Provision through Terraform](#provision_instance_tf)
-* [Step 2: Creating the `Manager` user via Terraform](#manager_user_tf)
-* [Step 3: Create a connection](#private_connect_setup_tf)
+* [Step 2: Creating the `Manager` user by using Terraform](#manager_user_tf)
+* [Step 3: Create a connection by using Terraform](#private_connect_setup_tf)
 * [Step 4: Connect {{site.data.keyword.mon_full_notm}}](#connect_monitoring_tf)
 * [Step 5: Connect {{site.data.keyword.atracker_full}}](#activity_tracker_tf)
 * [Next Steps](#next_steps)
@@ -90,7 +91,7 @@ Follow these steps to complete the tutorial: {: terraform}
     - **Service name** - The name can be any string and is the name that is used on the web and in the CLI to identify the new instance.
     - **Resource group** - If you are organizing your services into resource groups. For more information, see [Managing resource groups](/docs/account?topic=account-rgs).
 
-1. **Resource allocation** - Select an isolated compute instance with a certain amount of RAM and CPU cores. Changing resource allocation requires selecting a different host size. *Once provisioned, disk cannot be scaled down.*
+1. **Resource allocation** - Select an isolated compute instance with a certain amount of RAM and CPU cores. Changing resource allocation requires selecting a different host size. _Once provisioned, disk cannot be scaled down._
 1. In **Service configuration**, configure the following:
     - **Database version** [Set only at deployment]{: tag-red} - The deployment version of your database. To ensure optimal performance, run the preferred version. The latest minor version is used automatically. For more information, see [Database versioning policy](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-versioning-policy&interface=ui){: external}.
     - **Encryption** - If you use [Key Protect](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-key-protect&interface=ui), an instance and key can be selected to encrypt the instance's disk. If you do not use your own key, the instance automatically creates and manages its own disk encryption key.
@@ -102,7 +103,7 @@ Follow these steps to complete the tutorial: {: terraform}
 As part of provisioning a new instance in {{site.data.keyword.cloud}}, you can use the service credential console page to create a user with different roles (Manager and Writer).
 {: note}
 
-{{site.data.keyword.databases-for-postgresql}} instances no longer include a default `admin` user. Instead, customers create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface — via UI or CLI. These users come with necessary credentials to connect to and manage the instance.
+{{site.data.keyword.databases-for-postgresql}} instances no longer include a default `admin` user. Instead, customers create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. These users come with necessary credentials to connect to and manage the instance.
 
 
 ## Step 1: Provision through the CLI
@@ -314,7 +315,7 @@ If you are using short-lived OAuth tokens, the token might expire during the pro
 
 1. Mark the resource as successfully created:
 
-    ```
+    ```sh
     terraform untaint ibm_resource_instance.pg_demo
     ```
     {: pre}
@@ -352,15 +353,16 @@ If you are using short-lived OAuth tokens, the token might expire during the pro
     {: screen}
 
 
-## Step 2: Creating the `Manager` user via console
+## Step 2: Creating the `Manager` user by using the console
 {: #manager_user_ui}
 {: ui}
 
 ### The `Manager` user
+{: #getting-started-manager-user}
 
 As part of provisioning a new instance in {{site.data.keyword.cloud}}, you can use the service credential console page to create a user with different roles (Manager and Writer).
 
-{{site.data.keyword.databases-for-postgresql}} instances no longer include a default admin user. Instead, you create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface — via UI or CLI. These users come with necessary credentials to connect to and manage the instance.
+{{site.data.keyword.databases-for-postgresql}} instances no longer include a default admin user. Instead, you create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. These users come with necessary credentials to connect to and manage the instance.
 
 The `Manager` user functions as a admin-like user and is automatically granted the PostgreSQL default role `pg_monitor`, which provides access to monitoring views and functions within the database. The created user has the CREATEROLE and CREATEDB privileges, inheriting permissions from both `ibm_admin` and `ibm_writer`, enabling broader access and management capabilities within the deployment.
 
@@ -387,14 +389,14 @@ You can also use the `Manager` user to grant roles to other users on your inst
 
 To expose the ability to cancel queries to other database users, grant the pg_signal_backend role from the `Manager` user. Use a command like:
 
-```
+```sql
 GRANT pg_signal_backend TO joe;
 ```
 {: .pre}
 
 To set up a specific monitoring user, `mary`, use a command like:
 
-```
+```sql
 GRANT pg_monitor TO mary;
 ```
 {: .pre}
@@ -403,14 +405,14 @@ GRANT pg_monitor TO mary;
 {: #user-management-set-manager-password-ui}
 {: ui}
 
-Changing the user password is not supported via the {{site.data.keyword.cloud_notm}} console on Gen 2.
+Changing the user password is not supported in the {{site.data.keyword.cloud_notm}} console on Gen 2.
 
 
-## Step 2: Creating the `Manager` user via the CLI
+## Step 2: Creating the `Manager` user by using the CLI
 {: #manager_user_cli}
 {: cli}
 
-{{site.data.keyword.databases-for-postgresql}} instances no longer include a default admin user. Instead, you create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface — via UI or CLI. These users come with necessary credentials to connect to and manage the instance.
+{{site.data.keyword.databases-for-postgresql}} instances no longer include a default admin user. Instead, you create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. These users come with necessary credentials to connect to and manage the instance.
 
 The `Manager` user functions as a admin-like user and is automatically granted the PostgreSQL default role `pg_monitor`, which provides access to monitoring views and functions within the database. The created user has the CREATEROLE and CREATEDB privileges, inheriting permissions from both `ibm_admin` and `ibm_writer`, enabling broader access and management capabilities within the deployment.
 
@@ -431,18 +433,18 @@ These commands can be used when creating a user with either the Writer or Manage
 
 | rolname | rolsuper | rolinherit | rolcreaterole | rolcreatedb | rolcanlogin | memberof |
 |---|---|---|---|---|---|----|
-| ibm_admin  |   | ![Checkmark icon](../icons/checkmark-icon.svg)  |  |  |  | {pg_read_all_data,pg_write_all_data,pg_monitor,pg_read_all_settings,pg_read_all_stats,pg_stat_scan_tables,pg_signal_backend,pg_checkpoint,pg_create_subscription} |
-| ibm_monitoring | | ![Checkmark icon](../icons/checkmark-icon.svg) |  |  | ![Checkmark icon](../icons/checkmark-icon.svg)  | {pg_use_reserved_connections} |
-| ibm_rest |   |  | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | {pg_use_reserved_connections,ibm_admin,ibm_writer,ibmcloud_d0388c96d13841b1b45f1039c73ea6c7} |
-| ibm_rewind |  | ![Checkmark icon](../icons/checkmark-icon.svg)  |  |  | ![Checkmark icon](../icons/checkmark-icon.svg) | {} |
-| ibm_superuser | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | {} |
-| ibm_writer |  | ![Checkmark icon](../icons/checkmark-icon.svg) |  |  |  | {pg_read_all_data,pg_write_all_data} |
-| ibmcloud_d0388c96d13841b1b45f1039c73ea6c7 |  | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | {ibm_admin,ibm_writer} |
+| ibm_admin  |   | ![Checkmark icon](../icons/checkmark-icon.svg "Yes")  |  |  |  | {pg_read_all_data,pg_write_all_data,pg_monitor,pg_read_all_settings,pg_read_all_stats,pg_stat_scan_tables,pg_signal_backend,pg_checkpoint,pg_create_subscription} |
+| ibm_monitoring | | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") |  |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes")  | {pg_use_reserved_connections} |
+| ibm_rest |   |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {pg_use_reserved_connections,ibm_admin,ibm_writer,ibmcloud_d0388c96d13841b1b45f1039c73ea6c7} |
+| ibm_rewind |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes")  |  |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {} |
+| ibm_superuser | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {} |
+| ibm_writer |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") |  |  |  | {pg_read_all_data,pg_write_all_data} |
+| ibmcloud_d0388c96d13841b1b45f1039c73ea6c7 |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {ibm_admin,ibm_writer} |
 {: caption="`ibm_admin` and `ibm_writer` permissions" caption-side="top"}
 
 Similarly, for creating a user with the `Writer` role, use the following command, updating the 'role_crn' to 'Writer' instead of 'Manager:
 
-```
+```sh
 ibmcloud resource service-key-create <service_key_name> --instance-name <INSTANCE_NAME> -p '{"role_crn": "crn:v1:bluemix:public:iam::::serviceRole:Writer"}'
 ```
 {: pre}
@@ -451,14 +453,14 @@ The user (`ibmcloud_b153...`) with `writer` role inherits the `ibm_writer` permi
 
 |rolname | rolsuper | rolinherit | rolcreaterole | rolcreatedb | rolcanlogin | memberof |
 |---|---|---|---|---|---|---|
-| ibm_admin |  | ![Checkmark icon](../icons/checkmark-icon.svg) |  |  |  | {pg_read_all_data,pg_write_all_data,pg_monitor,pg_read_all_settings,pg_read_all_stats,pg_stat_scan_tables,pg_signal_backend,pg_checkpoint,pg_create_subscription}|
-| ibm_monitoring |  |  |  |  | ![Checkmark icon](../icons/checkmark-icon.svg) | {pg_monitor,pg_use_reserved_connections} |
-| ibm_replication |  | ![Checkmark icon](../icons/checkmark-icon.svg) |  |  | ![Checkmark icon](../icons/checkmark-icon.svg) | {pg_use_reserved_connections} |
-| ibm_rest |  |  | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | {pg_use_reserved_connections,ibm_admin,ibm_writer,ibmcloud_b153b496ae5a41a08a27db730e43b835} |
-| ibm_rewind |  | ![Checkmark icon](../icons/checkmark-icon.svg) |  |  | ![Checkmark icon](../icons/checkmark-icon.svg) | {} |
-| ibm_superuser | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | ![Checkmark icon](../icons/checkmark-icon.svg) | {} |
-| ibm_writer |  | ![Checkmark icon](../icons/checkmark-icon.svg) |  |  |  | {pg_read_all_data,pg_write_all_data} |
-| ibmcloud_b153b496ae5a41a08a27db730e43b835 |  | ![Checkmark icon](../icons/checkmark-icon.svg) |  |  | ![Checkmark icon](../icons/checkmark-icon.svg) | {ibm_writer} |
+| ibm_admin |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") |  |  |  | {pg_read_all_data,pg_write_all_data,pg_monitor,pg_read_all_settings,pg_read_all_stats,pg_stat_scan_tables,pg_signal_backend,pg_checkpoint,pg_create_subscription}|
+| ibm_monitoring |  |  |  |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {pg_monitor,pg_use_reserved_connections} |
+| ibm_replication |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") |  |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {pg_use_reserved_connections} |
+| ibm_rest |  |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {pg_use_reserved_connections,ibm_admin,ibm_writer,ibmcloud_b153b496ae5a41a08a27db730e43b835} |
+| ibm_rewind |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") |  |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {} |
+| ibm_superuser | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {} |
+| ibm_writer |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") |  |  |  | {pg_read_all_data,pg_write_all_data} |
+| ibmcloud_b153b496ae5a41a08a27db730e43b835 |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") |  |  | ![Checkmark icon](../icons/checkmark-icon.svg "Yes") | {ibm_writer} |
 {: caption="`ibm_writer`permissions" caption-side="top"}
 
 ### Delete the user in the CLI
@@ -476,7 +478,7 @@ ibmcloud resource service-key-delete <service_key_name>
 {: #manager_pw_set_cli}
 {: cli}
 
-Changing a user password is not supported via the CLI on Gen 2. However, you can update a password using tools, such as `psql` by executing the following command:
+Changing a user password is not supported in the CLI on Gen 2. However, you can update a password using tools, such as `psql` by executing the following command:
 
 ```sh
 ALTER ROLE username WITH PASSWORD 'new_password';
@@ -532,20 +534,20 @@ Note that these users are not integrated with IAM controls, even if added to _Se
 {: #creating_users}
 {: cli}
 
-Access to your {{site.data.keyword.databases-for-postgresql}} instance is not restricted to users with `Manager` privileges only. Any user having appropriate permissions, whether created through the CLI, with the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference), or via `psql`, can also access the database instance.
+Access to your {{site.data.keyword.databases-for-postgresql}} instance is not restricted to users with `Manager` privileges only. Any user having appropriate permissions, whether created through the CLI, with the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference), or by using `psql`, can also access the database instance.
 
 All users on your instance can use the connection strings, including connection strings for private endpoints.
 
 When you create a user, it is assigned certain database roles and privileges. These privileges include the ability to log in, create databases, and create other users.
 
 
-## Step 2: Creating the `Manager` user via API
+## Step 2: Creating the `Manager` user by using the API
 {: #manager_user_api}
 {: api}
 
 As part of provisioning a new instance in {{site.data.keyword.cloud}}, you can use the service credential console page to create a user with different roles (Manager and Writer).
 
-{{site.data.keyword.databases-for-postgresql}} instances no longer include a default admin user. Instead, you create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface — via UI or CLI. These users come with necessary credentials to connect to and manage the instance.
+{{site.data.keyword.databases-for-postgresql}} instances no longer include a default admin user. Instead, you create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. These users come with necessary credentials to connect to and manage the instance.
 
 The `Manager` user functions as a admin-like user and is automatically granted the PostgreSQL default role `pg_monitor`, which provides access to monitoring views and functions within the database. The created user has the CREATEROLE and CREATEDB privileges, inheriting permissions from both `ibm_admin` and `ibm_writer`, enabling broader access and management capabilities within the deployment.
 
@@ -572,26 +574,26 @@ You can also use the `Manager` user to grant roles to other users on your inst
 
 To expose the ability to cancel queries to other database users, grant the pg_signal_backend role from the `Manager` user. Use a command like:
 
-```
+```sql
 GRANT pg_signal_backend TO joe;
 ```
 {: .pre}
 
 To set up a specific monitoring user, `mary`, use a command like:
 
-```
+```sql
 GRANT pg_monitor TO mary;
 ```
 {: .pre}
 
 
-## Step 2: Creating the `Manager` user via Terraform
+## Step 2: Creating the `Manager` user by using Terraform
 {: #manager_user_tf}
 {: terraform}
 
 As part of provisioning a new instance in {{site.data.keyword.cloud}}, you can use the service credential console page to create a user with different roles (Manager and Writer).
 
-{{site.data.keyword.databases-for-postgresql}} instances no longer include a default admin user. Instead, you create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface — via UI or CLI. These users come with necessary credentials to connect to and manage the instance.
+{{site.data.keyword.databases-for-postgresql}} instances no longer include a default admin user. Instead, you create a user with the `Manager` or `Writer` role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. These users come with necessary credentials to connect to and manage the instance.
 
 The `Manager` user functions as a admin-like user and is automatically granted the PostgreSQL default role `pg_monitor`, which provides access to monitoring views and functions within the database. The created user has the CREATEROLE and CREATEDB privileges, inheriting permissions from both `ibm_admin` and `ibm_writer`, enabling broader access and management capabilities within the deployment.
 
@@ -618,20 +620,20 @@ You can also use the `Manager` user to grant roles to other users on your inst
 
 To expose the ability to cancel queries to other database users, grant the pg_signal_backend role from the `Manager` user. Use a command like:
 
-```
+```sql
 GRANT pg_signal_backend TO joe;
 ```
 {: .pre}
 
 To set up a specific monitoring user, `mary`, use a command like:
 
-```
+```sql
 GRANT pg_monitor TO mary;
 ```
 {: .pre}
 
 
-## Step 3: Create a connection
+## Step 3: Create a connection by using the console
 {: #private_connect_setup_ui}
 {: ui}
 
@@ -649,7 +651,7 @@ Also, the sections below provide a clear overview of how a connection is establi
 * [Reserve a floating IP for your VSI](https://cloud.ibm.com/infrastructure/network/floatingIPs/): A floating IP is a public IP address that lets you access your VSI from the internet.
 * [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/): A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
 
-## Step 3: Create a connection
+## Step 3: Create a connection by using the CLI
 {: #private_connect_setup_cli}
 {: cli}
 
@@ -668,7 +670,7 @@ Also, the sections below provide a clear overview of how a connection is establi
 * [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/): A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
 
 
-## Step 3: Create a connection
+## Step 3: Create a connection by using the API
 {: #private_connect_setup_api}
 {: api}
 
@@ -687,7 +689,7 @@ Also, the sections below provide a clear overview of how a connection is establi
 * [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/): A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
 
 
-## Step 3: Create a connection
+## Step 3: Create a connection by using Terraform
 {: #private_connect_setup_tf}
 {: terraform}
 
@@ -899,6 +901,7 @@ You cannot connect {{site.data.keyword.atracker_short}} by using the CLI. Use th
 {: #next-steps}
 
 - If you are using {{site.data.keyword.databases-for-postgresql}} for the first time, see the [official {{site.data.keyword.databases-for-postgresql}} documentation](https://www.postgresql.org/docs/){: external}.
+
 
 - Connect your instance to [IBM Cloud Log Analysis](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-logging&interface=ui) and [IBM Cloud Monitoring](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-monitoring&interface=ui) for observability and alerting.
 - Connect to and manage your databases and data with {{site.data.keyword.databases-for-postgresql}}'s CLI tool [`psql`](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connecting-psql).

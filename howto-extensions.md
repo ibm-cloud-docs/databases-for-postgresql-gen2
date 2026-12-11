@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, databases, postgresql extensions, postgres extensions, ibm_extension , gen2
 
@@ -13,6 +13,9 @@ subcollection: databases-for-postgresql-gen2
 
 # Managing PostgreSQL extensions
 {: #extensions}
+
+List, install, and upgrade PostgreSQL extensions on {{site.data.keyword.databases-for-postgresql_full}}, and review extension notes and the list of available extensions.
+{: shortdesc}
 
 In PostgreSQL, extensions are modules that supply extra functions, operators, or types. Many extensions are available in {{site.data.keyword.databases-for-postgresql_full}}. To use them, connect to your deployment [with `psql`](/docs/databases-for-postgresql?topic=databases-for-postgresql-connecting-psql).
 
@@ -31,6 +34,7 @@ postgres=> \dx
  plpgsql | 1.0     | pg_catalog | PL/pgSQL procedural language
 (1 row)
 ```
+{: screen}
 
 ## Installing extensions
 {: #installing-extensions}
@@ -57,6 +61,7 @@ postgres=> \dx
  plpgsql            | 1.0     | pg_catalog    | PL/pgSQL procedural language
 (2 rows)
 ```
+{: screen}
 
 Database extensions in PostgreSQL are managed per database. If you have multiple databases that you need to install an extension on, run the `CREATE` command on each database.
 
@@ -108,7 +113,8 @@ postgres=> SELECT name FROM pg_available_extensions order by 1;
 {: pre}
 
 
-## PostgreSQL Extensions
+## PostgreSQL extensions
+{: #postgresql-extensions-list}
 
 | Name | Default Version | Installed Version | Comment |
 |------|-----------------|-------------------|---------|
@@ -178,3 +184,4 @@ postgres=> SELECT name FROM pg_available_extensions order by 1;
 | vector | 0.8.1 | 0.8.1 | vector data type and ivfflat and hnsw access methods |
 | vectorscale | 0.9.0 | | diskann access method for vector search |
 | xml2 | 1.2 | | XPath querying and XSLT |
+{: caption="Available PostgreSQL extensions with default and installed versions" caption-side="bottom"}

@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, databases, psql, postgresql command line, Gen 2
 
@@ -16,11 +16,14 @@ subcollection: databases-for-postgresql-gen2
 
 [Gen 2]{: tag-purple}
 
+Connect to {{site.data.keyword.databases-for-postgresql_full}} with psql. Install the client on macOS, Ubuntu, Red Hat Enterprise Linux, or Windows, and connect.
+{: shortdesc}
+
 Use `psql` for direct interaction and monitoring of the data structures that are created within the database. `psql` is also useful for testing and monitoring queries and performance, installing and modifying scripts, and other management activities.
 
 Ensure that the user connecting to the deployment has the role [`pg_monitor`](https://www.postgresql.org/docs/current/static/default-roles.html){: .external}, which allows access to PostgreSQL monitoring views and functions.
 
-{{site.data.keyword.databases-for-postgresql}} deployments no longer include a default admin user. Instead, customers create a user with the 'Manager' or 'Writer' role using the {{site.data.keyword.cloud}} service credential interface — via UI or CLI. The process provides credentials for connecting to the deployment.
+{{site.data.keyword.databases-for-postgresql}} deployments no longer include a default admin user. Instead, customers create a user with the 'Manager' or 'Writer' role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. The process provides credentials for connecting to the deployment.
 {: .tip}
 
 ## Installing `psql`
@@ -37,7 +40,7 @@ Here are steps for installing `psql` as a stand-alone tool on macOS, Linux, and 
 ### Installing `psql` on macOS with Homebrew
 {: #installing-psql-macos}
 
-We recommend [Homebrew](https://brew.sh/){: external} as a package manager for macOS. With Homebrew, you are able to install numerous applications, usually with the programs available in `/usr/local/bin`. Homebrew's package for the PostgreSQL client tools is the `libpq` package. Brew makes it easy to install:
+[Homebrew](https://brew.sh/){: external} is the recommended package manager for macOS. With Homebrew, you are able to install numerous applications, usually with the programs available in `/usr/local/bin`. Homebrew's package for the PostgreSQL client tools is the `libpq` package. Brew makes it easy to install:
 
 ```sh
 brew install libpq
@@ -72,14 +75,14 @@ For Red Hat Enterprise Linux (or RHEL as it's usually written), there's a little
 
 First, you need to point `Yum` to the PostgreSQL repository, like this on RHEL/CentOS 8:
 
-```
+```sh
 sudo yum install https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 ```
 {: pre}
 
 On RHEL/CentOS 9 use:
 
-```
+```sh
 sudo yum install https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 ```
 {: pre}
@@ -101,9 +104,9 @@ sudo dnf install postgresql.x86_64
 ### Installing `psql` on Windows
 {: #installing-psql-windows}
 
-For Windows, use the [PostgreSQL installer from Enterprise DB](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads){: external}. It's a full installation package for PostgreSQL on Windows but you can set it to only install the command line tools like `psql`. Select your PostgreSQL and Windows versions. Once the executable file is downloaded, run it. Select only the *Command Line Tools*, if you don't need the server installed.
+For Windows, use the [PostgreSQL installer from Enterprise DB](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads){: external}. It's a full installation package for PostgreSQL on Windows but you can set it to only install the command line tools like `psql`. Select your PostgreSQL and Windows versions. Once the executable file is downloaded, run it. Select only the _Command Line Tools_, if you don't need the server installed.
 
-After it installs, you set up your Windows environment variables so that you can use the `psql` client in the command prompt. Go to the **Control panel** > **System and security** > **System** and select* Advanced system settings*. From there you see a box called **System properties**. Select **Environment variables**. A window appears with the two sets of environment variables. In the top set, marked "User variables for...", select the `PATH` entry and then click the **Edit** button. An edit window will appear. Click *New* and add the path to the `psql` client. Your path will depend on where PostgreSQL installed, but typically that would be:
+After it installs, you set up your Windows environment variables so that you can use the `psql` client in the command prompt. Go to the **Control panel** > **System and security** > **System** and select* Advanced system settings*. From there you see a box called **System properties**. Select **Environment variables**. A window appears with the two sets of environment variables. In the top set, marked "User variables for...", select the `PATH` entry and then click the **Edit** button. An edit window will appear. Click _New_ and add the path to the `psql` client. Your path will depend on where PostgreSQL installed, but typically that would be:
 
 ```sh
 C:\Program Files\PostgreSQL\<POSTGRES_VERSION>\bin
@@ -139,7 +142,7 @@ Before creating a command-line client connection, ensure that you have the usern
 
 Run the following command:
 
-```
+```sh
 export PGUSER=<username>
 export PGPASSWORD=<password>
 ```
@@ -147,14 +150,14 @@ export PGPASSWORD=<password>
 
 Then, execute the following command:
 
-```
+```sh
 ibmcloud resource service-instance <instance name or instance id> -o json
 ```
 {: pre}
 
 Look for the psql connection string in the output. Alternatively, if you have `jq` installed, run the following command:
 
-```
+```sh
 ibmcloud resource service-instance <instance name or instance id> -o json | jq '.[0].extensions.dataservices.connection.cli.compose[0]'
 ```
 {: pre}

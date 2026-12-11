@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-20"
+lastupdated: "2026-12-11"
 
 keywords: provision cloud databases, terraform, provisioning parameters, cli, resource controller api, provision PostgreSQL, Gen 2, single node, single member, non-ha, single zone
 
@@ -16,6 +16,9 @@ subcollection: databases-for-postgresql-gen2
 {: #provisioning}
 
 [Gen 2]{: tag-purple}
+
+Provision a {{site.data.keyword.databases-for-postgresql_full}} Gen 2 deployment from the console, CLI, API, or Terraform, and review hosting models and single-node use.
+{: shortdesc}
 
 Provision an {{site.data.keyword.databases-for-postgresql_full}} deployment through the [catalog](https://cloud.ibm.com/catalog){: external}, the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference){: external}, the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external}, or through [Terraform](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/database){: external}.
 
@@ -182,7 +185,7 @@ Before provisioning, follow the instructions provided in the documentation to in
     | `RESOURCE_GROUP` | The Resource group name. The default value is `default`. | -g |
     | `--parameters` | JSON file or JSON string of parameters to create service instance | -p |
     | `members_host_flavor` | To provision an Isolated Compute instance, use `{"members_host_flavor": "<members_host_flavor value>"}`. For Isolated Compute, select desired CPU and RAM configuration. For more information, see the following table or [Hosting models](/docs/cloud-databases?topic=cloud-databases-hosting-models).| |
-  | `members` | Set to `1` to provision a single-node, non-HA formation. Omit this parameter or set it to `2` to provision the default high-availability formation. | |
+    | `members` | Set to `1` to provision a single-node, non-HA formation. Omit this parameter or set it to `2` to provision the default high-availability formation. | |
     | `--service-endpoints` [Required]{: tag-red} | Supports only `private`. |  |
     {: caption="Basic command format fields" caption-side="top"}
 
@@ -247,7 +250,8 @@ Before provisioning, follow the instructions provided in the documentation to in
 
 
     - (Optional) Deleting a service instance
-    Delete an instance by running a command like this one:
+
+      Delete an instance by running a command like this one:
 
       ```sh
       ibmcloud resource service-instance-delete <INSTANCE_NAME_OR_CRN>

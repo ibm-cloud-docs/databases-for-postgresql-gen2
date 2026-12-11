@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: troubleshooting for PostgreSQL, query history, slow queries
 
@@ -28,7 +28,7 @@ PostgreSQL queries are commands used to retrieve data from a table in a relation
 {: troubleshoot}
 {: support}
 
-I want long-term historical tracking of queries, which helps me diagnose issues that I may be having with slow queries.
+Track query history on {{site.data.keyword.databases-for-postgresql}} to diagnose slow queries by using log analysis, pg_stat_statements, and a duration setting.
 {: shortdesc}
 
 Your {{site.data.keyword.databases-for-postgresql}} deployment is experiencing slow queries. How can I track query history to find the root cause?
@@ -48,7 +48,7 @@ You are experiencing slow queries.
 {: troubleshoot}
 {: support}
 
-Logging slow PostgreSQL queries can result in exposing sensitive data into the logs.
+Keep sensitive data out of {{site.data.keyword.databases-for-postgresql}} logs when you log slow queries by raising the logging threshold or hashing passwords.
 {: shortdesc}
 
 Your {{site.data.keyword.databases-for-postgresql}} deployment is logging slow queries and you worry that this will result in sensitive data being exposed.

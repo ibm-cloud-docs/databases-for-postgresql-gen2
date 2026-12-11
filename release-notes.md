@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-10"
+lastupdated: "2026-12-11"
 
 keywords: databases-for-postgresql release notes gen 2
 
@@ -19,7 +19,7 @@ content-type: release-note
 
 [Gen 2]{: tag-purple}
 
-Use these release notes to learn about the latest updates to {{site.data.keyword.databases-for-postgresql}} that are grouped by date.
+Read the {{site.data.keyword.databases-for-postgresql}} Gen 2 release notes, grouped by date, to learn about the latest updates, new regions, and service changes.
 {: shortdesc}
 
 ## 10 December 2026

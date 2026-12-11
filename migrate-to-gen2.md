@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-10"
+lastupdated: "2026-12-11"
 
 keywords: postgresql migration, gen1 to gen2, classic infrastructure, vpc, read replica, backup and restore, terraform, ibmcloud cli, private endpoints, version upgrade, context-based restrictions
 
@@ -16,7 +16,7 @@ subcollection: databases-for-postgresql-gen2
 
 [Gen 2]{: tag-purple}
 
-Use this tutorial to migrate your {{site.data.keyword.databases-for-postgresql}} deployment from Gen 1 (Classic) to Gen 2 (VPC) by using the Migration hub in the {{site.data.keyword.cloud_notm}} console, Terraform, API, or the {{site.data.keyword.cloud_notm}} CLI.
+Migrate {{site.data.keyword.databases-for-postgresql}} from Gen 1 (Classic) to Gen 2 (VPC) by using the Migration hub in the console, the CLI, the API, or Terraform.
 {: shortdesc}
 
 ## Key considerations before you begin
@@ -216,16 +216,12 @@ The cutover step handles the final switchover. The wizard breaks this into two s
 {: #rr-stop-writes-promote}
 {: ui}
 
-**Stop writes to Gen 1**
-
-Set the Gen 1 source to read-only before promoting the replica. This prevents any new data from being written to Gen 1 after the replica is promoted. You can also disconnect all active connections to Gen 1 to ensure a clean cutoff before promotion.
+**Stop writes to Gen 1.** Set the Gen 1 source to read-only before promoting the replica. This prevents any new data from being written to Gen 1 after the replica is promoted. You can also disconnect all active connections to Gen 1 to ensure a clean cutoff before promotion.
 
 Stop writes only after you confirm that replication is complete. Stopping writes while the lag is still high can cause data loss or inconsistency.
 {: important}
 
-**Promote the read replica**
-
-Promoting the replica makes the Gen 2 deployment the new primary. When you promote:
+**Promote the read replica.** Promoting the replica makes the Gen 2 deployment the new primary. When you promote:
 
 * Replication stops.
 * The replica becomes an independent instance.
@@ -240,20 +236,14 @@ Promotion cannot be undone. Confirm that replication is complete and your rollba
 
 After the replica is promoted, the wizard provides the Gen 2 connection details and guides you through updating your applications.
 
-**Update application endpoints**
-
-Update your application to use the Gen 2 (VPC) endpoint instead of the Gen 1 (Classic) endpoint. The wizard provides the full connection endpoint string, hostname, port, database name, and SSL mode for easy reference.
+**Update application endpoints.** Update your application to use the Gen 2 (VPC) endpoint instead of the Gen 1 (Classic) endpoint. The wizard provides the full connection endpoint string, hostname, port, database name, and SSL mode for easy reference.
 
 Gen 2 uses Let's Encrypt certificates rather than self-signed TLS certificates. Update any certificate validation or pinning in your application accordingly.
 {: note}
 
-**Update authentication credentials**
+**Update authentication credentials.** If your application already uses Gen 2 service credentials, no changes are needed. Otherwise, create a new service credential for the Gen 2 deployment and update your application configuration.
 
-If your application already uses Gen 2 service credentials, no changes are needed. Otherwise, create a new service credential for the Gen 2 deployment and update your application configuration.
-
-**Redeploy or restart applications**
-
-Redeploy or restart your applications to apply the updated endpoint and credentials. Confirm that they can read existing data and write new data on Gen 2 before proceeding.
+**Redeploy or restart applications.** Redeploy or restart your applications to apply the updated endpoint and credentials. Confirm that they can read existing data and write new data on Gen 2 before proceeding.
 
 ### Read replica Step 7: Finish migration
 {: #rr-finish-migration}
@@ -391,18 +381,24 @@ The VPE gateway is required. The **Next: Cutover** button is not available until
 
 With the backup and restore path, the Gen 1 source is in read-only state if you stopped writes in Phase 1. The cutover step focuses on switching your applications to the new Gen 2 deployment.
 
-**Update application endpoints**
+#### Update application endpoints
+{: #br-cutover-update-endpoints}
+{: ui}
 
 Update your application to use the Gen 2 (VPC) endpoint instead of the Gen 1 (Classic) endpoint. The wizard provides the full connection endpoint string, hostname, port, database name, and SSL mode for easy reference.
 
 Gen 2 uses Let's Encrypt certificates rather than self-signed TLS certificates. Update any certificate validation or pinning in your application accordingly.
 {: note}
 
-**Update authentication credentials**
+#### Update authentication credentials
+{: #br-cutover-update-credentials}
+{: ui}
 
 If your application already uses Gen 2 service credentials, no changes are needed. Otherwise, create a new service credential for the Gen 2 deployment and update your application configuration.
 
-**Redeploy or restart applications**
+#### Redeploy or restart applications
+{: #br-cutover-redeploy}
+{: ui}
 
 Redeploy or restart your applications to apply the updated endpoint and credentials. Confirm that they can read existing data and write new data on Gen 2 before proceeding.
 
@@ -837,9 +833,8 @@ Jump to the path you need:
 
 The read replica path uses asynchronous replication from the Gen 1 source to a new Gen 2 replica deployment. When replication is caught up and writes to Gen 1 are stopped, you promote the replica to a standalone Gen 2 primary instance by clearing `remote_leader_id`.
 
-![Replication flow diagram — Gen 1 to Gen 2 read replica migration, promotion, and cutover](images/migrate-replica-flow.svg)
+![Read replica migration flow](images/migrate-replica-flow.svg "Replication flow diagram of a Gen 1 to Gen 2 read replica migration, promotion, and cutover"){: caption="Read replica migration data flow" caption-side="bottom"}
 {: #tf-rr-migration-diagram}
-{: caption="Read replica migration data flow" caption-side="bottom"}
 
 #### Phase 1: Prepare and provision Gen 2 replica
 {: #tf-rr-phase-1}

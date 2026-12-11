@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-11"
 
 keywords: postgresql, databases, postgres connections string, postgresql connection string, Gen 2
 
@@ -17,6 +17,9 @@ subcollection: databases-for-postgresql-gen2
 
 [Gen 2]{: tag-purple}
 
+Get {{site.data.keyword.databases-for-postgresql_full}} connection strings from the console, CLI, or API, and learn what each section of a connection string contains.
+{: shortdesc}
+
 ## Getting connection strings in the UI
 {: #connection-strings-ui}
 {: ui}
@@ -28,9 +31,9 @@ Follow these steps to retrieve your {{site.data.keyword.databases-for-postgresql
    - **PostgreSQL** – Shows the connection string, hostnames, ports, database name, authentication source, and replica set for your deployment.
    - **CLI** – Provides details for connecting by using the [{{site.data.keyword.IBM_notm}} CLI](https://www.ibm.com/cloud/cli){: external}.
 
-![Architecture](images/Connection_strings_UI.svg){: caption="Getting connections strings - Service endpoints PostgreSQL tab" caption-side="bottom"}
+![Connection strings in the console](images/Connection_strings_UI.svg "Service endpoints panel, PostgreSQL tab"){: caption="Getting connection strings - Service endpoints PostgreSQL tab" caption-side="bottom"}
 
-{{site.data.keyword.databases-for-postgresql}} deployments no longer include a default `admin user`. Instead, you create a user with the 'Manager', 'Writer', or 'Reader' role using the {{site.data.keyword.cloud}} service credential interface — via UI or CLI. This provides a username(ibm_...), password, and connection string that can be used to connect to your deployment.
+{{site.data.keyword.databases-for-postgresql}} deployments no longer include a default `admin user`. Instead, you create a user with the 'Manager', 'Writer', or 'Reader' role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. This provides a username(ibm_...), password, and connection string that can be used to connect to your deployment.
 {: .tip}
 
 ## Getting connection strings in the CLI
@@ -39,7 +42,7 @@ Follow these steps to retrieve your {{site.data.keyword.databases-for-postgresql
 
 You can also find the endpoint under the CLI tab of the service endpoints.
 
-![Architecture](images/Connection_strings_CLI.svg){: caption="Getting connections strings - Service endpoints CLI tab" caption-side="bottom"}
+![Connection strings for the CLI](images/Connection_strings_CLI.svg "Service endpoints panel, CLI tab"){: caption="Getting connection strings - Service endpoints CLI tab" caption-side="bottom"}
 
 You can also retrieve connection strings using the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference) Connection command.
 
@@ -52,7 +55,7 @@ ibmcloud resource service-instance <INSTANCE_NAME_OR_CRN>
 
 For more information, see [Connections command options](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference).
 
-{{site.data.keyword.databases-for-postgresql}} deployment no longer include a default admin user. Instead, customers create a user with the 'Manager', 'Writer', or 'Reader' role using the {{site.data.keyword.cloud}} service credential interface — via UI or CLI. This provides a username(ibm_...), password, and connection string that can be used to connect to your deployment. If your deployment has only a private endpoint, you must specify `--endpoint-type private` or the commands return an error. The user and endpoint type is not enforced. You can use any user on your deployment with the private endpoint, which is the designated connection option.
+{{site.data.keyword.databases-for-postgresql}} deployment no longer include a default admin user. Instead, customers create a user with the 'Manager', 'Writer', or 'Reader' role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. This provides a username(ibm_...), password, and connection string that can be used to connect to your deployment. If your deployment has only a private endpoint, you must specify `--endpoint-type private` or the commands return an error. The user and endpoint type is not enforced. You can use any user on your deployment with the private endpoint, which is the designated connection option.
 
 To use the `ibmcloud cdb` CLI commands, you must [install the {{site.data.keyword.databases-for}} plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference).
 {: .tip}
@@ -61,7 +64,7 @@ To use the `ibmcloud cdb` CLI commands, you must [install the {{site.data.keywor
 {: #connection-strings-api}
 {: api}
 
-To retrieve users' connection strings from the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external}, use the [Connections endpoint](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external}. To create the connection strings, ensure that the path includes the specific user and endpoint type that should be used. The `user` is not restricted or enforced. You have the flexibility to utilize any user available in your deployment.
+To retrieve users' connection strings from the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external}, use the [Connections endpoint](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external}. To create the connection strings, ensure that the path includes the specific user and endpoint type that should be used. The `user` is not restricted or enforced. You have the flexibility to use any user available in your deployment.
 
 The API command looks like:
 
@@ -73,8 +76,8 @@ curl -X GET 'https://resource-controller.cloud.ibm.com/v2/resource_instances/{id
 Remember to replace {region}, {id}, {userid}, and {endpoint_type} with the appropriate values.
 {: note}
 
-## Getting connection strings in the API
-{: #connection-strings-api}
+## Getting connection strings for a user in the API
+{: #connection-strings-api-user}
 {: api}
 
 To retrieve user's connection strings from the API, use the [`/users/{userid}/connections`](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api) endpoint. You must specify in the path which user and which type of endpoint (public or private) is to be used in the returned connection strings. The user and endpoint type is not enforced. You can use any user on your deployment with either endpoint (if both exist on your deployment).
