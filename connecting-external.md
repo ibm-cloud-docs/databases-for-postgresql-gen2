@@ -212,10 +212,10 @@ PostgreSQL has a vast array of language drivers. The table covers a few of the m
 
 | Language | Driver | Examples |
 | ------- | ------- | ------- |
-| PHP | `pgsql` | [PHP pgsql examples](http://php.net/manual/en/pgsql.examples-basic.php){: .external} |
+| PHP | `pgsql` | [PHP pgsql examples](https://www.php.net/manual/en/pgsql.examples-basic.php){: .external} |
 | Ruby| `ruby-pg` | [ruby-pg on GitHub](https://github.com/ged/ruby-pg){: .external} |
 | Ruby on Rails | Rails | [Rails PostgreSQL configuration guide](http://edgeguides.rubyonrails.org/configuring.html#configuring-a-postgresql-database){: .external} |
 | C# | `ODBC` | [Using .NET with PostgreSQL through ODBC](https://wiki.postgresql.org/wiki/Using_Microsoft_.NET_with_the_PostgreSQL_Database_Server_via_ODBC){: .external} |
-| Go | `pq` | [pq documentation](https://godoc.org/github.com/lib/pq){: .external} |
+| Go | `pq` | [pq documentation](https://pkg.go.dev/github.com/lib/pq){: .external} |
 | Node | `node-postgres` | [node-postgres documentation](https://node-postgres.com/){: .external} |
 {: caption="PostgreSQL drivers" caption-side="bottom"}

@@ -31,45 +31,45 @@ This tutorial guides you through the steps to quickly start by using {{site.data
 Follow these steps to complete the tutorial: {: ui}
 
 * [Before you begin](#prereqs)
-* [Step 1: Provision through the console](#provision_instance_ui)
-* [Step 2: Creating the `Manager` user by using the console](#manager_user_ui)
-* [Step 3: Create a connection by using the console](#private_connect_setup_ui)
-* [Step 4: Connect {{site.data.keyword.mon_full_notm}}](#connect_monitoring_ui)
-* [Step 5: Connect {{site.data.keyword.atracker_full}}](#activity_tracker_ui)
-* [Next Steps](#next_steps)
+* [Step 1: Provision through the console](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=ui#provision_instance_ui)
+* [Step 2: Creating the `Manager` user by using the console](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=ui#manager_user_ui)
+* [Step 3: Create a connection by using the console](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=ui#private_connect_setup_ui)
+* [Step 4: Connect {{site.data.keyword.mon_full_notm}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=ui#connect_monitoring_ui)
+* [Step 5: Connect {{site.data.keyword.atracker_full}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=ui#activity_tracker_ui)
+* [Next Steps](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=ui#next-steps)
 {: ui}
 
 Follow these steps to complete the tutorial: {: cli}
 
 * [Before you begin](#prereqs)
-* [Step 1: Provision through the CLI](#provision_instance_cli)
-* [Step 2: Creating the `Manager` user by using the CLI](#manager_user_cli)
-* [Step 3: Create a connection by using the CLI](#private_connect_setup_cli)
-* [Step 4: Connect {{site.data.keyword.mon_full_notm}}](#connect_monitoring_cli)
-* [Step 5: Connect {{site.data.keyword.atracker_full}}](#activity_tracker_cli)
-* [Next Steps](#next_steps)
+* [Step 1: Provision through the CLI](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=cli#provision_instance_cli)
+* [Step 2: Creating the `Manager` user by using the CLI](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=cli#manager_user_cli)
+* [Step 3: Create a connection by using the CLI](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=cli#private_connect_setup_cli)
+* [Step 4: Connect {{site.data.keyword.mon_full_notm}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=cli#connect_monitoring_cli)
+* [Step 5: Connect {{site.data.keyword.atracker_full}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=cli#activity_tracker_cli)
+* [Next Steps](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=cli#next-steps)
 {: cli}
 
 Follow these steps to complete the tutorial: {: api}
 
 * [Before you begin](#prereqs)
-* [Step 1: Provision through the API](#provision_instance_api)
-* [Step 2: Creating the `Manager` user by using the API](#manager_user_api)
-* [Step 3: Create a connection by using the API](#private_connect_setup_api)
-* [Step 4: Connect {{site.data.keyword.mon_full_notm}}](#connect_monitoring_api)
-* [Step 5: Connect {{site.data.keyword.atracker_full}}](#activity_tracker_api)
-* [Next Steps](#next_steps)
+* [Step 1: Provision through the API](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=api#provision_instance_api)
+* [Step 2: Creating the `Manager` user by using the API](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=api#manager_user_api)
+* [Step 3: Create a connection by using the API](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=api#private_connect_setup_api)
+* [Step 4: Connect {{site.data.keyword.mon_full_notm}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=api#connect_monitoring_api)
+* [Step 5: Connect {{site.data.keyword.atracker_full}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=api#activity_tracker_api)
+* [Next Steps](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=api#next-steps)
 {: api}
 
 Follow these steps to complete the tutorial: {: terraform}
 
 * [Before you begin](#prereqs)
-* [Step 1: Provision through Terraform](#provision_instance_tf)
-* [Step 2: Creating the `Manager` user by using Terraform](#manager_user_tf)
-* [Step 3: Create a connection by using Terraform](#private_connect_setup_tf)
-* [Step 4: Connect {{site.data.keyword.mon_full_notm}}](#connect_monitoring_tf)
-* [Step 5: Connect {{site.data.keyword.atracker_full}}](#activity_tracker_tf)
-* [Next Steps](#next_steps)
+* [Step 1: Provision through Terraform](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=terraform#provision_instance_tf)
+* [Step 2: Creating the `Manager` user by using Terraform](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=terraform#manager_user_tf)
+* [Step 3: Create a connection by using Terraform](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=terraform#private_connect_setup_tf)
+* [Step 4: Connect {{site.data.keyword.mon_full_notm}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=terraform#connect_monitoring_tf)
+* [Step 5: Connect {{site.data.keyword.atracker_full}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=terraform#activity_tracker_tf)
+* [Next Steps](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-getting-started&interface=terraform#next-steps)
 {: terraform}
 
 
@@ -110,7 +110,7 @@ As part of provisioning a new instance in {{site.data.keyword.cloud}}, you can u
 {: #provision_instance_cli}
 {: cli}
 
-You can provision a {{site.data.keyword.databases-for-postgresql}} instance through the CLI. If you don't already have it, you need to install the [{{site.data.keyword.cloud_notm}} CLI](https://www.ibm.com/cloud/cli){: external}.
+You can provision a {{site.data.keyword.databases-for-postgresql}} instance through the CLI. If you don't already have it, you need to install the [{{site.data.keyword.cloud_notm}} CLI](/docs/cli?topic=cli-install-ibmcloud-cli).
 
 1. Log in to {{site.data.keyword.cloud_notm}} with the following command:
 {: #step2_login_qsg}
@@ -219,7 +219,7 @@ ibmcloud resource service-instance-create databases-for-postgresql <SERVICE_NAME
 {: #provision_instance_api}
 {: api}
 
-Follow these steps to provision by using the [resource controller API](https://cloud.ibm.com/apidocs/resource-controller/resource-controller){: external}.
+Follow these steps to provision by using the [resource controller API](/docs/apis/resource-controller/resource-controller).
 
 1. Obtain an [IAM token from your API token](https://cloud.ibm.com/apidocs/resource-controller/resource-controller#authentication){: external}.
 1. You need to know the ID of the resource group to which you would like to deploy. This information is available through the [{{site.data.keyword.cloud_notm}} CLI](/docs/cli?topic=cli-ibmcloud_commands_resource#ibmcloud_resource_groups).

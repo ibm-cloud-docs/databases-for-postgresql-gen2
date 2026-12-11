@@ -66,4 +66,4 @@ When you bind your application to Kubernetes Service, it creates an environment 
 
 The [Connection strings](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connection-strings&interface=ui#connection-string-breakdown) page contains a reference of the JSON fields.
 
-For more information, see the [Kubernetes service documentation](https://cloud.ibm.com/docs/containers?topic=containers-service-binding#reference_secret).
+For more information, see the [Kubernetes service documentation](/docs/containers?topic=containers-service-binding#reference_secret).

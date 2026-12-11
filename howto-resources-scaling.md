@@ -101,7 +101,7 @@ The "Disk (GB/member)" slider is your disk selection per member. Drag the slider
 
 Members is the number of members of your database. For PostgreSQL, members are set to 2.
 
-Review your total estimated cost in the calculator on the bottom. Note that if you have grandfathered costs, also known as legacy pricing structure, scaling your database instance removes some or all of your legacy pricing. For more information on grandfathering and when it ends, see [Gradfathering transition timeline](https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-hosting-model-transition&interface=ui#hosting-model-transition-timeline-may25).
+Review your total estimated cost in the calculator on the bottom. Note that if you have grandfathered costs, also known as legacy pricing structure, scaling your database instance removes some or all of your legacy pricing. For more information on grandfathering and when it ends, see [Gradfathering transition timeline](/docs/cloud-databases?topic=cloud-databases-hosting-model-transition&interface=ui#hosting-model-transition-timeline-may25).
 
 After you are done, click _Apply changes_ to trigger the scaling operation.
 
@@ -110,7 +110,7 @@ After you are done, click _Apply changes_ to trigger the scaling operation.
 {: #review-resources-cli}
 {: cli}
 
-To interact with {{site.data.keyword.databases-for}} on Gen 2 by using the CLI, you must use the IBM Cloud Resource Controller's CLI. For more information, see the [General IBM Cloud CLI (ibmcloud) commands](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_cli). To get information about a particular instance, use the following command:
+To interact with {{site.data.keyword.databases-for}} on Gen 2 by using the CLI, you must use the IBM Cloud Resource Controller's CLI. For more information, see the [General IBM Cloud CLI (ibmcloud) commands](/docs/cli?topic=cli-ibmcloud_cli). To get information about a particular instance, use the following command:
 
 ```sh
 ibmcloud resource service-instance <INSTANCE_NAME> -o JSON
@@ -179,7 +179,7 @@ curl -X GET https://api.{region}.databases.cloud.ibm.com/v5/ibm/deployments/{id}
 ```
 {: pre}
 
-To view the current and scalable resources on a deployment, use the [/deployments/{id}/groups](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api) endpoint. Note that this command will also reveal if your database is a [Shared Compute](https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-shared-compute-ui) or [Isolated Compute](https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) instance through the `host_flavor` attribute. If the `host_flavor` is null, it is on an old style hosting model.
+To view the current and scalable resources on a deployment, use the [/deployments/{id}/groups](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api) endpoint. Note that this command will also reveal if your database is a [Shared Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-shared-compute-ui) or [Isolated Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) instance through the `host_flavor` attribute. If the `host_flavor` is null, it is on an old style hosting model.
 
 ```sh
 curl -X GET -H "Authorization: Bearer $APIKEY" 'https://api.{region}.databases.cloud.ibm.com/v5/ibm/deployments/{id}/groups'

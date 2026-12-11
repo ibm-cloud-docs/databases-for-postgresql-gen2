@@ -29,7 +29,7 @@ Follow these steps to retrieve your {{site.data.keyword.databases-for-postgresql
 1. In your deployment's **Overview page**, scroll down to the **Service endpoints** section.
 1.  The **Service endpoints** section displays tabs for available connection methods:
    - **PostgreSQL** – Shows the connection string, hostnames, ports, database name, authentication source, and replica set for your deployment.
-   - **CLI** – Provides details for connecting by using the [{{site.data.keyword.IBM_notm}} CLI](https://www.ibm.com/cloud/cli){: external}.
+   - **CLI** – Provides details for connecting by using the [{{site.data.keyword.IBM_notm}} CLI](/docs/cli?topic=cli-install-ibmcloud-cli).
 
 ![Connection strings in the console](images/Connection_strings_UI.svg "Service endpoints panel, PostgreSQL tab"){: caption="Getting connection strings - Service endpoints PostgreSQL tab" caption-side="bottom"}
 

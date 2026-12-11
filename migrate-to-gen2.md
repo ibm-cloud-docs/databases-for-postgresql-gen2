@@ -39,7 +39,7 @@ The in-place upgrade supports direct version jumps, so you can upgrade from Post
 | 18 | No | Not applicable | 18 |
 {: caption="Version readiness for Gen 1 to Gen 2 migration" caption-side="bottom"}
 
-For upgrade instructions, see [Upgrading PostgreSQL](/docs/databases-for-postgresql?topic=databases-for-postgresql-upgrading-postgresql#upgrading-postgresql-in-place).
+For upgrade instructions, see [Upgrading PostgreSQL](/docs/databases-for-postgresql?topic=databases-for-postgresql-upgrading#upgrading-in-place).
 
 ### Private endpoints
 {: #private-endpoints-requirement}
@@ -89,8 +89,8 @@ The Migration hub guides you through the migration in a wizard, split into two p
 
 Choose the migration path that best fits your requirements:
 
-* [Read replica migration](#read-replica-migration): minimal downtime, recommended for production workloads
-* [Backup and restore migration](#backup-restore-migration): planned downtime, use when a maintenance window is available
+* [Read replica migration](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#read-replica-migration): minimal downtime, recommended for production workloads
+* [Backup and restore migration](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#backup-restore-migration): planned downtime, use when a maintenance window is available
 
 ## Read replica migration
 {: #read-replica-migration}
@@ -98,15 +98,15 @@ Choose the migration path that best fits your requirements:
 
 The read replica path migrates your data through continuous replication, keeping the Gen 1 source running until you are ready to cut over. Downtime is limited to the final promotion event.
 
-* [Read replica Phase 1: Prepare and provision](#rr-phase-1)
-   * [Read replica Step 1: Select migration path](#rr-select-path)
-   * [Read replica Step 2: Assess Gen 1](#rr-assess-gen1)
-   * [Read replica Step 3: Create Gen 2 read replica](#rr-provision-replica)
-* [Read replica Phase 2: Replicate and cut over](#rr-phase-2)
-   * [Read replica Step 4: Set network access](#rr-set-network-access)
-   * [Read replica Step 5: Replication](#rr-replication)
-   * [Read replica Step 6: Cutover](#rr-cutover)
-   * [Read replica Step 7: Finish migration](#rr-finish-migration)
+* [Read replica Phase 1: Prepare and provision](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#rr-phase-1)
+   * [Read replica Step 1: Select migration path](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#rr-select-path)
+   * [Read replica Step 2: Assess Gen 1](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#rr-assess-gen1)
+   * [Read replica Step 3: Create Gen 2 read replica](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#rr-provision-replica)
+* [Read replica Phase 2: Replicate and cut over](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#rr-phase-2)
+   * [Read replica Step 4: Set network access](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#rr-set-network-access)
+   * [Read replica Step 5: Replication](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#rr-replication)
+   * [Read replica Step 6: Cutover](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#rr-cutover)
+   * [Read replica Step 7: Finish migration](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#rr-finish-migration)
 
 ## Read replica Phase 1: Prepare and provision
 {: #rr-phase-1}
@@ -126,7 +126,7 @@ The wizard opens on the **Select migration path** screen. Three options are avai
 | Path | Downtime | When to use |
 | --- | --- | --- |
 | Read replica | Minimal | Recommended for production workloads. Replication runs continuously until you choose to cut over. |
-| Backup and restore | Planned | Use when a scheduled maintenance window is acceptable. See [Backup and restore migration](#backup-restore-migration). |
+| Backup and restore | Planned | Use when a scheduled maintenance window is acceptable. See [Backup and restore migration](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#backup-restore-migration). |
 | Provision only | None (data not moved) | Use for development and test environments where data continuity is not required. This option opens the standard {{site.data.keyword.cloud_notm}} provisioning experience for {{site.data.keyword.databases-for-postgresql}} on Gen 2 with no data migration step. |
 {: caption="Available migration paths" caption-side="bottom"}
 
@@ -264,15 +264,15 @@ Continue to [Post-migration tasks](#post-migration) to wrap up.
 
 The backup and restore path provisions a new Gen 2 deployment from a backup of the Gen 1 source. For a production migration, stopping writes to Gen 1 before taking the backup ensures that the restore captures the latest data. For dev or test migrations, you can skip the write-stop step and restore from the most recent automatic backup instead.
 
-* [Backup and restore Phase 1: Prepare and provision](#br-phase-1)
-   * [Backup and restore Step 1: Select migration path](#br-select-path)
-   * [Backup and restore Step 2: Assess Gen 1](#br-assess-gen1)
-   * [Backup and restore Step 3: Backup Gen 1](#br-backup-gen1)
-   * [Backup and restore Step 4: Create Gen 2 from backup](#br-provision-gen2)
-* [Backup and restore Phase 2: Connect and cut over](#br-phase-2)
-   * [Backup and restore Step 5: Set network access](#br-set-network-access)
-   * [Backup and restore Step 6: Cutover](#br-cutover)
-   * [Backup and restore Step 7: Finish migration](#br-finish-migration)
+* [Backup and restore Phase 1: Prepare and provision](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#br-phase-1)
+   * [Backup and restore Step 1: Select migration path](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#br-select-path)
+   * [Backup and restore Step 2: Assess Gen 1](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#br-assess-gen1)
+   * [Backup and restore Step 3: Backup Gen 1](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#br-backup-gen1)
+   * [Backup and restore Step 4: Create Gen 2 from backup](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#br-provision-gen2)
+* [Backup and restore Phase 2: Connect and cut over](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#br-phase-2)
+   * [Backup and restore Step 5: Set network access](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#br-set-network-access)
+   * [Backup and restore Step 6: Cutover](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#br-cutover)
+   * [Backup and restore Step 7: Finish migration](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=ui#br-finish-migration)
 
 ## Backup and restore Phase 1: Prepare and provision
 {: #br-phase-1}
@@ -423,8 +423,8 @@ Continue to [Post-migration tasks](#post-migration) to wrap up.
 
 You can migrate your {{site.data.keyword.databases-for-postgresql}} instance from Gen 1 (Classic) to Gen 2 (VPC) by using the {{site.data.keyword.cloud_notm}} CLI. Choose between two paths:
 
-* [Read replica migration with the CLI](#cli-read-replica-migration): Minimal downtime, recommended for production workloads.
-* [Backup and restore migration with the CLI](#cli-backup-restore-migration): Planned downtime, use when a maintenance window is available.
+* [Read replica migration with the CLI](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=cli#cli-read-replica-migration): Minimal downtime, recommended for production workloads.
+* [Backup and restore migration with the CLI](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=cli#cli-backup-restore-migration): Planned downtime, use when a maintenance window is available.
 
 Before you begin:
 
@@ -816,16 +816,16 @@ Like the console wizard, Terraform migrations support both the **Read replica** 
 Before you begin:
 
 - [Install the Terraform CLI and the IBM Cloud Provider plug-in](/docs/ibm-cloud-provider-for-terraform?topic=ibm-cloud-provider-for-terraform-setup_cli#tf_installation){: external}.
-- Ensure that you have an [IBM Cloud API key](/docs/account?topic=account-userapikey&interface=ui#create_user_key){: external}.
+- Ensure that you have an [IBM Cloud API key](/docs/iam?topic=iam-userapikey&interface=ui#create_user_key).
 
 Migration to Gen 2 is available in the following regions: Washington (`us-east`), Dallas (`us-south`), São Paulo (`br-sao`), Sydney (`au-syd`), Osaka (`jp-osa`), Tokyo (`jp-tok`), Toronto (`ca-tor`), Madrid (`eu-es`), and London (`eu-gb`). Ensure that the region you specify is one of these regions, such as `us-east`.
 {: note}
 
 Jump to the path you need:
 
-* [Read replica migration with Terraform](#tf-read-replica-migration)
-* [Backup and restore migration with Terraform](#tf-backup-restore-migration)
-* [Configuring network access and credentials with Terraform](#tf-network-and-credentials)
+* [Read replica migration with Terraform](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=terraform#tf-read-replica-migration)
+* [Backup and restore migration with Terraform](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=terraform#tf-backup-restore-migration)
+* [Configuring network access and credentials with Terraform](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=terraform#tf-network-and-credentials)
 
 ### Read replica migration with Terraform
 {: #tf-read-replica-migration}
@@ -910,7 +910,7 @@ The read replica path uses asynchronous replication from the Gen 1 source to a n
 
 3. **Configure private network access**
 
-   Gen 2 instances only support private endpoints. Before proceeding to cutover, set up a Virtual Private Endpoint (VPE) gateway as described in [Configuring network access and credentials with Terraform](#tf-network-and-credentials).
+   Gen 2 instances only support private endpoints. Before proceeding to cutover, set up a Virtual Private Endpoint (VPE) gateway as described in [Configuring network access and credentials with Terraform](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=terraform#tf-network-and-credentials).
 
 #### Phase 2: Cutover, promote replica, and switch applications
 {: #tf-rr-phase-2}
@@ -990,7 +990,7 @@ The read replica path uses asynchronous replication from the Gen 1 source to a n
 
    Restart application workloads and validate database connectivity.
 
-   Generate the new Gen 2 service credentials as described in [Configuring network access and credentials with Terraform](#tf-network-and-credentials), update your application connection settings with the Gen 2 private endpoints and Let's Encrypt certificates, and restart your workloads.
+   Generate the new Gen 2 service credentials as described in [Configuring network access and credentials with Terraform](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=terraform#tf-network-and-credentials), update your application connection settings with the Gen 2 private endpoints and Let's Encrypt certificates, and restart your workloads.
 
 ### Backup and restore migration with Terraform
 {: #tf-backup-restore-migration}
@@ -1081,7 +1081,7 @@ The backup and restore path restores a Gen 1 backup onto a newly provisioned Gen
 
 1. **Configure private network access and credentials.**
 
-   Follow the shared steps in [Configuring network access and credentials with Terraform](#tf-network-and-credentials) to configure the VPE gateway for `ibm_database.gen2_from_backup.crn` and generate new service credentials.
+   Follow the shared steps in [Configuring network access and credentials with Terraform](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=terraform#tf-network-and-credentials) to configure the VPE gateway for `ibm_database.gen2_from_backup.crn` and generate new service credentials.
 
 2. **Switch application endpoints.**
 
@@ -1176,10 +1176,10 @@ terraform apply -target=ibm_resource_key.gen2_service_credentials
 {: #api-migration}
 {: api}
 
-You can migrate your {{site.data.keyword.databases-for-postgresql}} instance from Gen 1 (Classic) to Gen 2 (VPC) by using the [{{site.data.keyword.cloud_notm}} Resource Controller API](https://cloud.ibm.com/apidocs/resource-controller/resource-controller){: external} and the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external}. Choose between two paths:
+You can migrate your {{site.data.keyword.databases-for-postgresql}} instance from Gen 1 (Classic) to Gen 2 (VPC) by using the [{{site.data.keyword.cloud_notm}} Resource Controller API](/docs/apis/resource-controller/resource-controller) and the [{{site.data.keyword.databases-for}} API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api){: external}. Choose between two paths:
 
-* [Read replica migration with the API](#api-read-replica-migration): Minimal downtime, recommended for production workloads.
-* [Backup and restore migration with the API](#api-backup-restore-migration): Planned downtime, use when a maintenance window is available.
+* [Read replica migration with the API](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=api#api-read-replica-migration): Minimal downtime, recommended for production workloads.
+* [Backup and restore migration with the API](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2&interface=api#api-backup-restore-migration): Planned downtime, use when a maintenance window is available.
 
 Before you begin, obtain an IAM token:
 
