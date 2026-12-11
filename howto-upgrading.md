@@ -17,6 +17,8 @@ subcollection: databases-for-postgresql-gen2
 Upgrade your {{site.data.keyword.databases-for-postgresql}} deployment to a new major PostgreSQL version by using an in-place upgrade, a restore from backup, or a read-only replica.
 {: shortdesc}
 
+This topic describes major version upgrades for Gen 2 deployments. A version upgrade changes the PostgreSQL version of your deployment. It is a different task from migrating a deployment from Gen 1 (Classic) to Gen 2 (VPC), which moves it to a new platform. For a comparison, see [Is upgrading the database version the same as migrating from Gen 1 to Gen 2?](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-faq#faq-version-vs-migration). To upgrade a Gen 1 deployment, see [Upgrading to a new major version](/docs/databases-for-postgresql?topic=databases-for-postgresql-upgrading). To migrate to Gen 2, see [Migrating {{site.data.keyword.databases-for-postgresql}} from Gen 1 to Gen 2](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrate-gen2-overview).
+
 {{site.data.keyword.databases-for-postgresql}} provides three different upgrade paths:
 
 - In-place upgrade to a new major version.
@@ -237,9 +239,9 @@ Review the following before you start the upgrade:
 | Source PostgreSQL version | Supported in-place upgrade target |
 |--------------------------|-----------------------------------|
 | 18                       | Future major versions (when available) |
-{: caption="Supported in-place upgrade paths for Gen2" caption-side="bottom"}
+{: caption="Supported in-place upgrade paths for Gen 2" caption-side="bottom"}
 
-Gen2 starts with PostgreSQL 18. Upgrade paths to newer versions are added as they become supported. For earlier versions (14–17), see the /docs/databases-for-postgresql?topic=databases-for-postgresql-upgrading.
+Gen 2 starts with PostgreSQL 18. Upgrade paths to newer versions are added as they become supported. For earlier versions (14–17), see the /docs/databases-for-postgresql?topic=databases-for-postgresql-upgrading.
 {: .note}
 
 After the upgrade completes, your deployment runs a new PostgreSQL major version. Backups and PITR points from before the upgrade belong to the earlier version timeline and cannot be restored into the upgraded version.

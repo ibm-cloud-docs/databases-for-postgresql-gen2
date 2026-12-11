@@ -114,7 +114,7 @@ public class PGConnect {
 ```
 {: .codeblock}
 
-The following example uses the information from your connection string and the Python driver [`Psycopg2`](https://wiki.postgresql.org/wiki/Psycopg2_Tutorial){: .external} to connect to your database. This is just a simple connection example, without error handling or retry logic and might not be suitable for production.
+The following example uses the information from your connection string and the Python driver [`Psycopg2`](https://wiki.postgresql.org/wiki/Psycopg2_Tutorial){: .external} to connect to your database. This is a basic connection example, without error handling or retry logic and might not be suitable for production.
 
 ```python
 import psycopg2

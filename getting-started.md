@@ -25,7 +25,7 @@ completion-time: 30m
 
 [Gen 2]{: tag-purple}
 
-This tutorial guides you through the steps to quickly start by using {{site.data.keyword.databases-for-postgresql}} on the Gen 2 platform by provisioning an instance, setting up a secure connection through a VSI and VPE, and enabling logging and monitoring.
+In this tutorial, provision {{site.data.keyword.databases-for-postgresql_full}} Gen 2, create a Manager user, connect through a VPE, and enable logging and monitoring.
 {: shortdesc}
 
 Follow these steps to complete the tutorial: {: ui}
