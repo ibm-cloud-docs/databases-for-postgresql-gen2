@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-17"
 
 keywords: databases-for-postgresql release notes gen 2
 
@@ -21,6 +21,13 @@ content-type: release-note
 
 Use these release notes to learn about the latest updates to {{site.data.keyword.databases-for-postgresql}} that are grouped by date.
 {: shortdesc}
+
+## 17 December 2026
+{: #cloud-databases-for-postgresql-gen2-17dec2026}
+{: release-note}
+
+Configurable backup retention duration now available
+:  You can now configure how long independent backups are kept before they expire on {{site.data.keyword.databases-for-postgresql}} Gen 2. The default retention duration is 30 days, and you can set it from 7 to 60 days in the provisioning parameters of your database instance by using the CLI, API, or Terraform. The new setting applies only to backups that are created after the change. For more information, see [Configuring the database instance for independent backups](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-independent-backups&interface=cli#configuring-instance).
 
 ## 10 December 2026
 {: #cloud-databases-for-postgresql-gen2-10dec2026}
