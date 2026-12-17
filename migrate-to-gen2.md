@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-17"
 
 keywords: postgresql migration, gen1 to gen2, classic infrastructure, vpc, read replica, backup and restore, terraform, ibmcloud cli, private endpoints, version upgrade, context-based restrictions
 
@@ -585,10 +585,29 @@ The read replica path migrates your data through continuous replication, keeping
 
 4. **Promote the Gen 2 read replica.**
 
-   Promote the Gen 2 replica to an independent standalone deployment:
+   Promote the Gen 2 replica to an independent standalone deployment by updating the instance through the Resource Controller API. Retrieve the Gen 2 instance CRN, URL-encode it, get an IAM token, and send the promotion request:
 
    ```bash
-   ibmcloud cdb read-replica-promote "$GEN2_NAME"
+   GEN2_CRN="$(ibmcloud resource service-instance "$GEN2_NAME" --output json | jq -r '.[0].crn')"
+   ENCODED_CRN="$(jq -rn --arg v "$GEN2_CRN" '$v | @uri')"
+   IAM_TOKEN="$(curl -s -X POST "https://iam.cloud.ibm.com/identity/token" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "grant_type=urn:ibm:params:oauth:grant-type:apikey&apikey=$IBMCLOUD_API_KEY" \
+     | jq -r '.access_token')"
+
+   curl -X PATCH "https://resource-controller.cloud.ibm.com/v2/resource_instances/${ENCODED_CRN}" \
+     -H "Authorization: Bearer ${IAM_TOKEN}" \
+     -H "Content-Type: application/json" \
+     -H "Accept: application/json" \
+     -d '{
+       "parameters": {
+         "dataservices": {
+           "postgresql": {
+             "read_replica": { "promoted": true }
+           }
+         }
+       }
+     }'
    ```
    {: pre}
 
@@ -1361,11 +1380,20 @@ The read replica path migrates your data through continuous replication, keeping
      -H "Authorization: Bearer $IAM_TOKEN" | jq -r '.crn')
    ENCODED_GEN2_CRN=$(jq -rn --arg v "$GEN2_CRN" '$v | @uri')
 
-   curl -s -X POST \
-     "https://api.${GEN2_REGION}.databases.cloud.ibm.com/v5/ibm/deployments/${ENCODED_GEN2_CRN}/remotes/promotion" \
+   curl -s -X PATCH \
+     "https://resource-controller.cloud.ibm.com/v2/resource_instances/${ENCODED_GEN2_CRN}" \
      -H "Authorization: Bearer $IAM_TOKEN" \
      -H "Content-Type: application/json" \
-     -d '{"promotion": {}}' | jq '.task'
+     -H "Accept: application/json" \
+     -d '{
+       "parameters": {
+         "dataservices": {
+           "postgresql": {
+             "read_replica": { "promoted": true }
+           }
+         }
+       }
+     }'
    ```
    {: pre}
 
