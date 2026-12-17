@@ -25,7 +25,7 @@ A {{site.data.keyword.databases-for-postgresql}} deployment consists of a highly
 ## Using the pricing calculator
 {: #pricing-calc}
 
-For pricing estimation, use the **Add to estimate** button on the [{{site.data.keyword.databases-for-postgresql}} catalog page](https://cloud.ibm.com/catalog). Input your total consumption across two data members into the calculator. This is equal to the number of members because your data is replicated to all members. For example, 5 GB of disk on a 4 vCPU x 20 GB RAM profile would have a total bill for 10 GB of disk and the total cost of 2 members.
+For pricing estimation, use the **Add to estimate** button on the [{{site.data.keyword.databases-for-postgresql}} catalog page](https://cloud.ibm.com/catalog){: external}. Input your total consumption across two data members into the calculator. This is equal to the number of members because your data is replicated to all members. For example, 5 GB of disk on a 4 vCPU x 20 GB RAM profile would have a total bill for 10 GB of disk and the total cost of 2 members.
 
 ## Gen 2 backups pricing
 {: #pricing-backup}

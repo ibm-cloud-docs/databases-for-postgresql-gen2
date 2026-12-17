@@ -383,7 +383,7 @@ pg_create_subscription
 
 When the `Manager` user (admin-like) creates a resource in a database, like a table, the user owns that object. Resources that are created by the `Manager` user are not accessible by other users, unless you explicitly grant permissions to them.
 
-The biggest difference between the `Manager` user and any other users you add to your instance is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: .external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: .external} roles. The `pg_monitor` role provides a set of permissions that makes the `Manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `Manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
+The biggest difference between the `Manager` user and any other users you add to your instance is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: external} roles. The `pg_monitor` role provides a set of permissions that makes the `Manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `Manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
 
 You can also use the `Manager` user to grant roles to other users on your instance.
 
@@ -487,7 +487,7 @@ ALTER ROLE username WITH PASSWORD 'new_password';
 
 
 ### Connect to your database with the CLI
-{: #connecting-cli}
+{: #connecting-cli-2}
 {: cli}
 
 Find the appropriate commands to connect to your database from the CLI in [{{site.data.keyword.databases-for}} CLI Reference](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference) and [Connecting with psql](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connecting-psql).
@@ -502,7 +502,7 @@ ibmcloud cdb deployment-connections example-postgres --start
 The command prompts for the `Manager` user password and then runs the `psql` CLI to connect to the database. To install the {{site.data.keyword.databases-for}} plug-in, see [Connecting with psql documentation here](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connecting-psql).
 
 ### The `--parameters` parameter
-{: #flags-params-service-endpoints}
+{: #flags-params-service-endpoints-2}
 {: cli}
 
 The `service-instance-create` command supports a `-p` flag, which allows JSON-formatted parameters to be passed to the provisioning process. Some parameter values are Cloud Resource Names (CRNs), which uniquely identify a resource in the cloud. All parameter names and values are passed as strings.
@@ -523,7 +523,7 @@ ibmcloud resource service-instance-create databases-for-postgresql <SERVICE_NAME
 {: #user-management-psql}
 {: cli}
 
-You can bypass creating users through the {{site.data.keyword.cloud_notm}} entirely, and create users directly in PostgreSQL with `psql`. This allows you to use PostgreSQL's native [role and user management](https://www.postgresql.org/docs/current/database-roles.html){: .external}. Users and roles created in `psql` must have all of their privileges set manually, as well as privileges to the objects that they create.
+You can bypass creating users through the {{site.data.keyword.cloud_notm}} entirely, and create users directly in PostgreSQL with `psql`. This allows you to use PostgreSQL's native [role and user management](https://www.postgresql.org/docs/current/database-roles.html){: external}. Users and roles created in `psql` must have all of their privileges set manually, as well as privileges to the objects that they create.
 
 Users that are created directly in PostgreSQL do not appear in _Service credentials_, but you can [add them](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connection-strings&interface=ui) if you choose.
 
@@ -568,7 +568,7 @@ pg_create_subscription
 
 When the `Manager` user (admin-like) creates a resource in a database, like a table, the user owns that object. Resources that are created by the `Manager` user are not accessible by other users, unless you explicitly grant permissions to them.
 
-The biggest difference between the `Manager` user and any other users you add to your instance is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: .external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: .external} roles. The `pg_monitor` role provides a set of permissions that makes the `Manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `Manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
+The biggest difference between the `Manager` user and any other users you add to your instance is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: external} roles. The `pg_monitor` role provides a set of permissions that makes the `Manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `Manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
 
 You can also use the `Manager` user to grant roles to other users on your instance.
 
@@ -614,7 +614,7 @@ pg_create_subscription
 
 When the `Manager` user (admin-like) creates a resource in a database, like a table, the user owns that object. Resources that are created by the `Manager` user are not accessible by other users, unless you explicitly grant permissions to them.
 
-The biggest difference between the `Manager` user and any other users you add to your instance is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: .external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: .external} roles. The `pg_monitor` role provides a set of permissions that makes the `Manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `Manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
+The biggest difference between the `Manager` user and any other users you add to your instance is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: external} roles. The `pg_monitor` role provides a set of permissions that makes the `Manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `Manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
 
 You can also use the `Manager` user to grant roles to other users on your instance.
 
@@ -645,11 +645,11 @@ This guided experience is designed to help you configure a production-ready, sec
 
 Also, the sections below provide a clear overview of how a connection is established within the VPC environment.
 
-* [Create a VPC](https://cloud.ibm.com/infrastructure/network/vpcs/) (Virtual Private Cloud): A VPC is your own isolated network within {{site.data.keyword.cloud}} where you can securely run resources.
-* [Generate an SSH key](https://cloud.ibm.com/infrastructure/compute/sshKeys/): SSH keys allow you to securely connect to your virtual servers.
-* [Provision a Virtual Server Instance (VSI)](https://cloud.ibm.com/infrastructure/compute/vs/): A VSI is your cloud-based server where applications and workloads will run.
-* [Reserve a floating IP for your VSI](https://cloud.ibm.com/infrastructure/network/floatingIPs/): A floating IP is a public IP address that lets you access your VSI from the internet.
-* [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/): A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
+* [Create a VPC](https://cloud.ibm.com/infrastructure/network/vpcs/){: external} (Virtual Private Cloud): A VPC is your own isolated network within {{site.data.keyword.cloud}} where you can securely run resources.
+* [Generate an SSH key](https://cloud.ibm.com/infrastructure/compute/sshKeys/){: external}: SSH keys allow you to securely connect to your virtual servers.
+* [Provision a Virtual Server Instance (VSI)](https://cloud.ibm.com/infrastructure/compute/vs/){: external}: A VSI is your cloud-based server where applications and workloads will run.
+* [Reserve a floating IP for your VSI](https://cloud.ibm.com/infrastructure/network/floatingIPs/){: external}: A floating IP is a public IP address that lets you access your VSI from the internet.
+* [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/){: external}: A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
 
 ## Step 3: Create a connection by using the CLI
 {: #private_connect_setup_cli}
@@ -663,11 +663,11 @@ This guided experience is designed to help you configure a production-ready, sec
 
 Also, the sections below provide a clear overview of how a connection is established within the VPC environment.
 
-* [Create a VPC](https://cloud.ibm.com/infrastructure/network/vpcs/) (Virtual Private Cloud): A VPC is your own isolated network within {{site.data.keyword.cloud}} where you can securely run resources.
-* [Generate an SSH key](https://cloud.ibm.com/infrastructure/compute/sshKeys/): SSH keys allow you to securely connect to your virtual servers.
-* [Provision a Virtual Server Instance (VSI)](https://cloud.ibm.com/infrastructure/compute/vs/): A VSI is your cloud-based server where applications and workloads will run.
-* [Reserve a floating IP for your VSI](https://cloud.ibm.com/infrastructure/network/floatingIPs/): A floating IP is a public IP address that lets you access your VSI from the internet.
-* [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/): A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
+* [Create a VPC](https://cloud.ibm.com/infrastructure/network/vpcs/){: external} (Virtual Private Cloud): A VPC is your own isolated network within {{site.data.keyword.cloud}} where you can securely run resources.
+* [Generate an SSH key](https://cloud.ibm.com/infrastructure/compute/sshKeys/){: external}: SSH keys allow you to securely connect to your virtual servers.
+* [Provision a Virtual Server Instance (VSI)](https://cloud.ibm.com/infrastructure/compute/vs/){: external}: A VSI is your cloud-based server where applications and workloads will run.
+* [Reserve a floating IP for your VSI](https://cloud.ibm.com/infrastructure/network/floatingIPs/){: external}: A floating IP is a public IP address that lets you access your VSI from the internet.
+* [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/){: external}: A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
 
 
 ## Step 3: Create a connection by using the API
@@ -682,11 +682,11 @@ This guided experience is designed to help you configure a production-ready, sec
 
 Also, the sections below provide a clear overview of how a connection is established within the VPC environment.
 
-* [Create a VPC](https://cloud.ibm.com/infrastructure/network/vpcs/) (Virtual Private Cloud): A VPC is your own isolated network within {{site.data.keyword.cloud}} where you can securely run resources.
-* [Generate an SSH key](https://cloud.ibm.com/infrastructure/compute/sshKeys/): SSH keys allow you to securely connect to your virtual servers.
-* [Provision a Virtual Server Instance (VSI)](https://cloud.ibm.com/infrastructure/compute/vs/): A VSI is your cloud-based server where applications and workloads will run.
-* [Reserve a floating IP for your VSI](https://cloud.ibm.com/infrastructure/network/floatingIPs/): A floating IP is a public IP address that lets you access your VSI from the internet.
-* [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/): A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
+* [Create a VPC](https://cloud.ibm.com/infrastructure/network/vpcs/){: external} (Virtual Private Cloud): A VPC is your own isolated network within {{site.data.keyword.cloud}} where you can securely run resources.
+* [Generate an SSH key](https://cloud.ibm.com/infrastructure/compute/sshKeys/){: external}: SSH keys allow you to securely connect to your virtual servers.
+* [Provision a Virtual Server Instance (VSI)](https://cloud.ibm.com/infrastructure/compute/vs/){: external}: A VSI is your cloud-based server where applications and workloads will run.
+* [Reserve a floating IP for your VSI](https://cloud.ibm.com/infrastructure/network/floatingIPs/){: external}: A floating IP is a public IP address that lets you access your VSI from the internet.
+* [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/){: external}: A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
 
 
 ## Step 3: Create a connection by using Terraform
@@ -701,11 +701,11 @@ This guided experience is designed to help you configure a production-ready, sec
 
 Also, the sections below provide a clear overview of how a connection is established within the VPC environment.
 
-* [Create a VPC](https://cloud.ibm.com/infrastructure/network/vpcs/) (Virtual Private Cloud): A VPC is your own isolated network within {{site.data.keyword.cloud}} where you can securely run resources.
-* [Generate an SSH key](https://cloud.ibm.com/infrastructure/compute/sshKeys/): SSH keys allow you to securely connect to your virtual servers.
-* [Provision a Virtual Server Instance (VSI)](https://cloud.ibm.com/infrastructure/compute/vs/): A VSI is your cloud-based server where applications and workloads will run.
-* [Reserve a floating IP for your VSI](https://cloud.ibm.com/infrastructure/network/floatingIPs/): A floating IP is a public IP address that lets you access your VSI from the internet.
-* [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/): A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
+* [Create a VPC](https://cloud.ibm.com/infrastructure/network/vpcs/){: external} (Virtual Private Cloud): A VPC is your own isolated network within {{site.data.keyword.cloud}} where you can securely run resources.
+* [Generate an SSH key](https://cloud.ibm.com/infrastructure/compute/sshKeys/){: external}: SSH keys allow you to securely connect to your virtual servers.
+* [Provision a Virtual Server Instance (VSI)](https://cloud.ibm.com/infrastructure/compute/vs/){: external}: A VSI is your cloud-based server where applications and workloads will run.
+* [Reserve a floating IP for your VSI](https://cloud.ibm.com/infrastructure/network/floatingIPs/){: external}: A floating IP is a public IP address that lets you access your VSI from the internet.
+* [Create a Virtual Private Endpoint (VPE)](https://cloud.ibm.com/infrastructure/network/endpointGateways/){: external}: A VPE provides secure, private connectivity to {{site.data.keyword.cloud_notm}} services.
 
 
 ### Connect with psql

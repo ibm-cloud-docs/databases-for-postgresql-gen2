@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-17"
 
 keywords: postgresql, databases, postgres connections string, postgresql connection string, Gen 2
 
@@ -33,8 +33,8 @@ Follow these steps to retrieve your {{site.data.keyword.databases-for-postgresql
 
 ![Connection strings in the console](images/Connection_strings_UI.svg "Service endpoints panel, PostgreSQL tab"){: caption="Getting connection strings - Service endpoints PostgreSQL tab" caption-side="bottom"}
 
-{{site.data.keyword.databases-for-postgresql}} deployments no longer include a default `admin user`. Instead, you create a user with the 'Manager', 'Writer', or 'Reader' role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. This provides a username(ibm_...), password, and connection string that can be used to connect to your deployment.
-{: .tip}
+{{site.data.keyword.databases-for-postgresql}} deployments no longer include a default `admin user`. Instead, create a user with the 'Manager' or 'Writer' role by using the {{site.data.keyword.cloud}} service credentials interface in the console or CLI. The service credentials include a username (`ibm_...`), password, and connection string that you can use to connect to your deployment.
+{: tip}
 
 ## Getting connection strings in the CLI
 {: #connection-strings-cli}
@@ -55,7 +55,9 @@ ibmcloud resource service-instance <INSTANCE_NAME_OR_CRN>
 
 For more information, see [Connections command options](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference).
 
-{{site.data.keyword.databases-for-postgresql}} deployment no longer include a default admin user. Instead, customers create a user with the 'Manager', 'Writer', or 'Reader' role using the {{site.data.keyword.cloud}} service credential interface in the UI or CLI. This provides a username(ibm_...), password, and connection string that can be used to connect to your deployment. If your deployment has only a private endpoint, you must specify `--endpoint-type private` or the commands return an error. The user and endpoint type is not enforced. You can use any user on your deployment with the private endpoint, which is the designated connection option.
+{{site.data.keyword.databases-for-postgresql}} deployments no longer include a default `admin` user. Instead, create a user with the `Manager` or `Writer` role by using the {{site.data.keyword.cloud}} service credentials interface in the console or CLI. The service credentials include a username (`ibm_...`), password, and connection string that you can use to connect to your deployment.
+
+If your deployment has only a private endpoint, specify `--endpoint-type private` to avoid errors when running commands. You can use any user on your deployment to connect through the private endpoint. The user and endpoint type are not restricted to a specific combination.
 
 To use the `ibmcloud cdb` CLI commands, you must [install the {{site.data.keyword.databases-for}} plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference).
 {: .tip}

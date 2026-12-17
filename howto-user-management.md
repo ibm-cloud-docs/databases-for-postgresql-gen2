@@ -47,7 +47,7 @@ pg_create_subscription
 
 When the `Manager` user (admin-like) creates a resource in a database, like a table, the user owns that object. Resources that are created by `Manager` user are not accessible by other users, unless you expressly grant permissions to them.
 
-The biggest difference between the `Manager` user and any other users you add to your deployment is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: .external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: .external} roles. The `pg_monitor` role provides a set of permissions that makes the `Manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `Manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
+The biggest difference between the `Manager` user and any other users you add to your deployment is the [`pg_monitor`](https://www.postgresql.org/docs/current/default-roles.html){: external} and [`pg_signal_backend`](https://www.postgresql.org/docs/current/default-roles.html){: external} roles. The `pg_monitor` role provides a set of permissions that makes the `Manager` user appropriate for monitoring the database server. The `pg_signal_backend` role provides the `Manager` user the ability to send signals to cancel queries and connections that are initiated by other users. It is not able to send signals to processes owned by superusers.
 
 You can also use the `Manager` user to grant the following two roles to other users on your deployment.
 
@@ -163,7 +163,7 @@ ALTER ROLE username WITH PASSWORD 'new_password';
 ## Users created with `psql`
 {: #user-management-psql}
 
-You can bypass creating users through IBM Cloud entirely, and create users directly in PostgreSQL with `psql`. This allows you to use PostgreSQL's native [role and user management](https://www.postgresql.org/docs/current/database-roles.html){: .external}. Users/roles created in `psql` must have all of their privileges set manually, as well as privileges to the objects that they create.
+You can bypass creating users through IBM Cloud entirely, and create users directly in PostgreSQL with `psql`. This allows you to use PostgreSQL's native [role and user management](https://www.postgresql.org/docs/current/database-roles.html){: external}. Users/roles created in `psql` must have all of their privileges set manually, as well as privileges to the objects that they create.
 
 Users that are created directly in PostgreSQL do not appear in _Service credentials_, but you can [add them](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-connection-strings&interface=ui) if you choose.
 

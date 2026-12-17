@@ -52,7 +52,7 @@ postgres://ibm_cloud_30399dec_4835_4967_a23d_30587a08d9a8:$PASSWORD@981ac415-5a3
 ```
 {: .codeblock}
 
-The following example uses the information from your connection string and the Java driver [`jdbc`](https://jdbc.postgresql.org/documentation/head/index.html){: .external} to connect to your database.
+The following example uses the information from your connection string and the Java driver [`jdbc`](https://jdbc.postgresql.org/documentation/head/index.html){: external} to connect to your database.
 
 ```java
 import java.sql.Connection;
@@ -114,7 +114,7 @@ public class PGConnect {
 ```
 {: .codeblock}
 
-The following example uses the information from your connection string and the Python driver [`Psycopg2`](https://wiki.postgresql.org/wiki/Psycopg2_Tutorial){: .external} to connect to your database. This is a basic connection example, without error handling or retry logic and might not be suitable for production.
+The following example uses the information from your connection string and the Python driver [`Psycopg2`](https://wiki.postgresql.org/wiki/Psycopg2_Tutorial){: external} to connect to your database. This is a basic connection example, without error handling or retry logic and might not be suitable for production.
 
 ```python
 import psycopg2
@@ -141,7 +141,7 @@ for row in rows:
 ```
 {: .codeblock}
 
-The following example uses the information from your connection string and the Node driver [`node-postgres`](https://node-postgres.com/){: .external} to connect to your database.
+The following example uses the information from your connection string and the Node driver [`node-postgres`](https://node-postgres.com/){: external} to connect to your database.
 
 ```java
 const pg = require("pg");
@@ -212,10 +212,10 @@ PostgreSQL has a vast array of language drivers. The table covers a few of the m
 
 | Language | Driver | Examples |
 | ------- | ------- | ------- |
-| PHP | `pgsql` | [PHP pgsql examples](https://www.php.net/manual/en/pgsql.examples-basic.php){: .external} |
-| Ruby| `ruby-pg` | [ruby-pg on GitHub](https://github.com/ged/ruby-pg){: .external} |
-| Ruby on Rails | Rails | [Rails PostgreSQL configuration guide](http://edgeguides.rubyonrails.org/configuring.html#configuring-a-postgresql-database){: .external} |
-| C# | `ODBC` | [Using .NET with PostgreSQL through ODBC](https://wiki.postgresql.org/wiki/Using_Microsoft_.NET_with_the_PostgreSQL_Database_Server_via_ODBC){: .external} |
-| Go | `pq` | [pq documentation](https://pkg.go.dev/github.com/lib/pq){: .external} |
-| Node | `node-postgres` | [node-postgres documentation](https://node-postgres.com/){: .external} |
+| PHP | `pgsql` | [PHP pgsql examples](https://www.php.net/manual/en/pgsql.examples-basic.php){: external} |
+| Ruby| `ruby-pg` | [ruby-pg on GitHub](https://github.com/ged/ruby-pg){: external} |
+| Ruby on Rails | Rails | [Rails PostgreSQL configuration guide](http://edgeguides.rubyonrails.org/configuring.html#configuring-a-postgresql-database){: external} |
+| C# | `ODBC` | [Using .NET with PostgreSQL through ODBC](https://wiki.postgresql.org/wiki/Using_Microsoft_.NET_with_the_PostgreSQL_Database_Server_via_ODBC){: external} |
+| Go | `pq` | [pq documentation](https://pkg.go.dev/github.com/lib/pq){: external} |
+| Node | `node-postgres` | [node-postgres documentation](https://node-postgres.com/){: external} |
 {: caption="PostgreSQL drivers" caption-side="bottom"}
