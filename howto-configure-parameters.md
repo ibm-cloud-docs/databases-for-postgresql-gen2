@@ -2,9 +2,9 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-22"
 
-keywords: postgresql, databases, config, server parameters, configuration, gen2, max_connections, wal_level, shared_buffers, pgaudit, logical replication, postgresql parameters, changing configuration, updating parameters
+keywords: postgresql, databases, config, server parameters, configuration, gen2, max_connections, wal_level, shared_buffers, pgaudit, logical replication, postgresql parameters, changing configuration, updating parameters, wal_compression, max_active_replication_origins
 
 subcollection: databases-for-postgresql-gen2
 
@@ -50,6 +50,8 @@ ibmcloud resource service-instance-create <INSTANCE_NAME> databases-for-postgres
           "max_logical_replication_workers": 8,
           "max_wal_senders": 20,
           "max_replication_slots": 20,
+          "max_active_replication_origins": 20,
+          "wal_compression": "lz4",
           "pgaudit.log": "ddl,role,read",
           "pgaudit.role": "auditor"
         }
@@ -90,6 +92,8 @@ curl -X POST \
             "max_logical_replication_workers": 8,
             "max_wal_senders": 20,
             "max_replication_slots": 20,
+            "max_active_replication_origins": 20,
+            "wal_compression": "lz4",
             "pgaudit.log": "ddl,role,read",
             "pgaudit.role": "auditor"
           }
@@ -128,6 +132,8 @@ ibmcloud resource service-instance-update <INSTANCE_NAME_OR_CRN> \
           "max_logical_replication_workers": 8,
           "max_wal_senders": 20,
           "max_replication_slots": 20,
+          "max_active_replication_origins": 20,
+          "wal_compression": "lz4",
           "pgaudit.log": "ddl,role,read",
           "pgaudit.role": "auditor"
         }
@@ -164,6 +170,8 @@ curl -X PATCH \
             "max_logical_replication_workers": 8,
             "max_wal_senders": 20,
             "max_replication_slots": 20,
+            "max_active_replication_origins": 20,
+            "wal_compression": "lz4",
             "pgaudit.log": "ddl,role,read",
             "pgaudit.role": "auditor"
           }
@@ -285,7 +293,7 @@ Maximum replication slots. Each logical replication subscriber requires one slot
 - **Type**: integer
 - **Default**: 8
 - **Minimum**: 8
-- **Maximum**: Memory-tiered — 8, 16, 24, or 32 depending on host flavor RAM
+- **Maximum**: Memory-tiered — 8, 16, 24, or 44 depending on host flavor RAM
 - **Restart required**: Yes
 
 Total background worker budget, shared across logical replication and other background tasks.
@@ -295,7 +303,7 @@ Total background worker budget, shared across logical replication and other back
 | Up to 2 GiB | 8 |
 | Up to 4 GiB | 16 |
 | Up to 8 GiB | 24 |
-| More than 8 GiB | 32 |
+| More than 8 GiB | 44 |
 {: caption="max_worker_processes limits by RAM" caption-side="bottom"}
 
 Must satisfy max_worker_processes >= max_logical_replication_workers + 4.
@@ -306,7 +314,7 @@ Must satisfy max_worker_processes >= max_logical_replication_workers + 4.
 - **Type**: integer
 - **Default**: 4
 - **Minimum**: 4
-- **Maximum**: Memory-tiered — 4, 12, 20, or 28 depending on host flavor RAM
+- **Maximum**: Memory-tiered — 4, 12, 20, or 40 depending on host flavor RAM
 - **Restart required**: Yes
 
 Workers available for logical replication. Maximum is max_worker_processes - 4:
@@ -316,8 +324,31 @@ Workers available for logical replication. Maximum is max_worker_processes - 4:
 | Up to 2 GiB | 4 |
 | Up to 4 GiB | 12 |
 | Up to 8 GiB | 20 |
-| More than 8 GiB | 28 |
+| More than 8 GiB | 40 |
 {: caption="max_logical_replication_workers limits by RAM" caption-side="bottom"}
+
+### max_active_replication_origins
+{: #max_active_replication_origins}
+
+- **Type**: integer
+- **Default**: 10
+- **Range**: 10 – 40
+- **Restart required**: Yes
+
+Maximum number of replication origins that can be active simultaneously. PostgreSQL uses replication origins to track the replication progress of logical replication subscriptions. Increase this value if you need to support a larger number of logical replication subscriptions on the instance.
+
+### wal_compression
+{: #wal_compression}
+
+- **Type**: enum
+- **Default**: off
+- **Valid values**: off, on, pglz, lz4, zstd
+- **Restart required**: No
+
+Compresses full-page images written to the write-ahead log (WAL). Compression reduces WAL size, which can help reduce disk I/O, WAL storage, and replication traffic, at the cost of additional CPU usage. The value `on` is equivalent to `pglz`. The `lz4` and `zstd` algorithms can provide better compression performance, depending on the workload. Changes take effect without requiring a restart.
+
+Specify values in lowercase. Values are case-sensitive; for example, `LZ4` is rejected.
+{: .note}
 
 ### pgaudit.log
 {: #pgaudit_log}
